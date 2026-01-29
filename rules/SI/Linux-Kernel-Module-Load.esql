@@ -1,0 +1,14 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Shubhali Linux Kernel moduli yuklanishi (LKM Rootkit)
+// Tavsif: Linux tizimida "insmod" yoki "modprobe" buyruqlari orqali kutilmagan kernel modullari yuklanishini aniqlaydi. 
+// Bu rootkitlar o'rnatilishi yoki tizim darajasida kiber-hujumlarni bildiradi.
+// MITRE ATT&CK: T1547.006 - Boot or Logon Autostart Execution: Kernel Modules and Extensions
+
+FROM updive-audit-*
+| WHERE process.name IN ("insmod", "modprobe", "rmmod")
+  OR (event.action == "executed" AND process.command_line LIKE "*modprobe*")
+| STATS 
+    load_count = COUNT(*) 
+  BY host.name, user.name, process.command_line, @timestamp
+| WHERE NOT user.name == "root" // Faqat root bo'lmagan foydalanuvchilar shubhali
+| SORT @timestamp DESC

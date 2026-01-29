@@ -1,0 +1,13 @@
+// NIST Control ID: SC-8
+// Qoida nomi: Eskirgan va zaif TLS protokollari ishlatilishi
+// Tavsif: Tarmoqda SSLv3, TLS 1.0 yoki TLS 1.1 kabi eskirgan va zaif shifrlash protokollari 
+// ishlatilayotganini aniqlaydi. Bu ma'lumotlarning o'g'irlanishiga (Man-in-the-Middle) olib kelishi mumkin.
+// MITRE ATT&CK: T1557 - Adversary-in-the-Middle
+
+FROM updive-packet-*
+| WHERE network.protocol == "tls"
+  AND (tls.version == "SSLv3" OR tls.version == "1.0" OR tls.version == "1.1")
+| STATS 
+    usage_count = COUNT(*) 
+  BY source.ip, destination.ip, tls.version, tls.cipher, @timestamp
+| SORT @timestamp DESC

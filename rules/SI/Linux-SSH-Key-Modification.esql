@@ -1,0 +1,13 @@
+// NIST Control ID: AC-6
+// Qoida nomi: SSH kalitlarining ruxsatsiz o'zgarishi (Linux Persistence)
+// Tavsif: "authorized_keys" fayliga o'zgartirish kiritilishini aniqlaydi. 
+// Bu tajovuzkorlar tizimga parolsiz kirish (backdoor) yaratish uchun foydalanadigan usuldir.
+// MITRE ATT&CK: T1098.004 - Account Manipulation: SSH Authorized Keys
+
+FROM updive-audit-*
+| WHERE file.path LIKE "*/.ssh/authorized_keys*"
+| WHERE event.type IN ("change", "creation", "deletion")
+| STATS 
+    ssh_mod_count = COUNT(*) 
+  BY host.name, user.name, file.path, process.name, @timestamp
+| SORT @timestamp DESC

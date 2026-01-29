@@ -1,0 +1,20 @@
+// NIST Control ID: AC-2(j) - [ULTIMATE VERSION]
+// Qoida nomi: Brute-force, Password Spraying va NTLM Relay tahlili
+// Tavsif: Bitta IP dan turli xil foydalanuvchi nomlari bilan Login urinishlarini, 
+// NTLM relaying belgilari va muvaffaqiyatli kirishlarni kompleks tahlil qiladi.
+// MITRE ATT&CK: T1110 - Brute Force, T1557 - Adversary-in-the-Middle
+
+FROM updive-win-*
+| WHERE event.code IN ("4624", "4625")
+| EVAL auth_method = winlog.event_data.AuthenticationPackageName
+| STATS 
+    fail_count = COUNT_IF(event.code == "4625"), 
+    success_count = COUNT_IF(event.code == "4624"),
+    unique_users = COUNT_DISTINCT(user.name),
+    unique_types = COUNT_DISTINCT(winlog.event_data.LogonType),
+    ntlm_usage = COUNT_IF(auth_method == "NTLM"),
+    latest_event = MAX(@timestamp)
+  BY source.ip, host.name
+| WHERE (fail_count > 15 OR unique_users > 3) AND success_count > 0
+| EVAL risk_level = IF(ntlm_usage > 10, "CRITICAL (Potential NTLM Relay)", "HIGH")
+| SORT latest_event DESC

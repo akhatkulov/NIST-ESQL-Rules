@@ -1,0 +1,13 @@
+// NIST Control ID: AU-10
+// Qoida nomi: Audit xavfsizlik siyosatining o'zgartirilishi
+// Tavsif: Windows audit siyosatining ("auditpol.exe") o'zgartirilganini aniqlaydi. 
+// Bu tajovuzkorlar log yozilishini to'xtatish orqali o'z izlarini yashirishga urinishini bildiradi.
+// MITRE ATT&CK: T1562.002 - Impair Defenses: Disable Windows Event Logging
+
+FROM updive-win-*, updive-audit-*
+| WHERE (process.name == "auditpol.exe" AND (process.command_line LIKE "*/set*" OR process.command_line LIKE "*/remove*"))
+  OR event.code == "4719" // System audit policy was changed
+| STATS 
+    change_count = COUNT(*) 
+  BY host.name, user.name, process.command_line, @timestamp
+| SORT @timestamp DESC

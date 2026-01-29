@@ -1,0 +1,15 @@
+// NIST Control ID: SI-4(12)
+// Qoida nomi: Shubhali PowerShell Reflection harakatlari
+// Tavsif: PowerShell skript bloklarida Reflection Assembly orqali yuklanishlarni aniqlaydi. 
+// Bu usul ko'pincha "faylsiz" (fileless) zararli dasturlar yoki kodni yashirish (obfuscation) uchun qo'llaniladi.
+// MITRE ATT&CK: T1059.001 - Command and Scripting Interpreter: PowerShell
+
+FROM updive-win-*
+| WHERE event.dataset == "windows.powershell_operative" 
+  AND (
+    powershell.file.script_block_text LIKE "*System.Reflection.Assembly*"
+    OR powershell.file.script_block_text LIKE "[System.Reflection.BindingFlags]"
+    OR powershell.file.script_block_text LIKE "*Reflect.Module*"
+  )
+| STATS count() BY user.name, host.name, powershell.file.script_block_text, @timestamp
+| SORT @timestamp DESC

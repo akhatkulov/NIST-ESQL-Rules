@@ -1,0 +1,17 @@
+// NIST Control ID: AU-6(3)
+// Qoida nomi: Event Log xizmatining shubhali to'xtashi yoki xatoligi
+// Tavsif: Windows Event Log xizmati kutilmaganda to'xtaganini yoki qayta-qayta xatolik 
+// berayotganini aniqlaydi. Bu tajovuzkorlar tomonidan tizim loglarini "ko'r" qilib qo'yish urinishi bo'lishi mumkin.
+// MITRE ATT&CK: T1562.002 - Impair Defenses: Disable Windows Event Logging
+
+FROM updive-win-*
+| WHERE winlog.channel == "System"
+  AND (
+    (event.code == "7036" AND winlog.event_data.param1 == "Event Log" AND winlog.event_data.param2 == "stopped")
+    OR (event.code == "1101" AND winlog.channel == "Security") // "Audit events have been dropped by the transport"
+    OR (event.code == "6008") // Unexpected shutdown
+  )
+| STATS 
+    event_count = COUNT(*) 
+  BY host.name, event.code, winlog.event_data.param2, @timestamp
+| SORT @timestamp DESC

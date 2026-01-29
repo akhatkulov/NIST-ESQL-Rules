@@ -1,0 +1,15 @@
+// NIST Control ID: SC-7(3)
+// Qoida nomi: Ruxsatsiz tarmoq ko'prigi yoki Tunellash (Network Bridge)
+// Tavsif: 443 porti (HTTPS) orqali HTTPS bo'lmagan protokollar o'tishini aniqlaydi. 
+// Bu odatda VPN, SSH tunnel yoki boshqa yashirin aloqa kanallarini bildiradi.
+// MITRE ATT&CK: T1572 - Protocol Tunneling
+
+FROM updive-packet-*
+| WHERE destination.port == 443 
+  AND network.protocol != "https" 
+  AND network.protocol != "tls"
+| STATS 
+    traffic_count = COUNT(*) 
+  BY source.ip, destination.ip, network.protocol, host.name
+| WHERE traffic_count > 10
+| SORT traffic_count DESC

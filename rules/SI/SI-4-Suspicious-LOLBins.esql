@@ -1,0 +1,14 @@
+// NIST Control ID: SI-4
+// Qoida nomi: LOLBins (Living off the Land) orqali shubhali fayl yuklab olish
+// Tavsif: Tizimning o'z asboblari (certutil.exe, bitsadmin.exe) orqali internetdan 
+// fayl yuklab olinganini aniqlaydi. Bu usul antiviruslarni aylanib o'tish uchun ishlatiladi.
+// MITRE ATT&CK: T1105 - Ingress Tool Transfer
+
+FROM updive-win-*, updive-audit-*
+| WHERE (process.name == "certutil.exe" AND process.command_line LIKE "*-urlcache*")
+  OR (process.name == "bitsadmin.exe" AND process.command_line LIKE "*/transfer*")
+  OR (process.name == "curl.exe" OR process.name == "wget.exe")
+| STATS 
+    download_command = MAX(process.command_line) 
+  BY host.name, user.name, process.name, @timestamp
+| SORT @timestamp DESC

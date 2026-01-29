@@ -1,0 +1,14 @@
+// NIST Control ID: SC-7
+// Qoida nomi: Ichki portlarni skanerlash (Internal Port Scanning)
+// Tavsif: Bitta IP manzildan qisqa vaqt ichida juda ko'p turli xil portlarga ulanish urinishlarini aniqlaydi. 
+// Bu tarmoq ichida razvedka (reconnaissance) harakatini bildiradi.
+// MITRE ATT&CK: T1046 - Network Service Discovery
+
+FROM updive-packet-*
+| WHERE network.direction == "internal" OR network.direction == "outbound"
+| STATS 
+    unique_ports = COUNT_DISTINCT(destination.port),
+    total_connections = COUNT(*)
+  BY source.ip, host.name
+| WHERE unique_ports > 50 // 50 tadan ortiq turli portga ulanish
+| SORT unique_ports DESC

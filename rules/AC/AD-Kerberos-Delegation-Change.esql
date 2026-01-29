@@ -1,0 +1,16 @@
+// NIST Control ID: AC-6
+// Qoida nomi: AD Kerberos Delegation (Ishonchnoma) o'zgarishi
+// Tavsif: Foydalanuvchi yoki kompyuter hisoblarida "Trusted for Delegation" atributi 
+// o'zgartirilganini aniqlaydi. Bu tajovuzkorlarga boshqa foydalanuvchilar nomidan ish ko'rish imkonini beradi.
+// MITRE ATT&CK: T1558 - Steal or Forge Kerberos Tickets: Kerberoasting / Delegation
+
+FROM updive-win-*
+| WHERE event.code == "4738" OR event.code == "4742" // User or Computer account changed
+  AND (
+    winlog.event_data.msDS-AllowedToDelegateTo IS NOT NULL 
+    OR winlog.event_data.UserAccountControl LIKE "*TrustedForDelegation*"
+  )
+| STATS 
+    mod_count = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.TargetUserName, winlog.event_data.msDS-AllowedToDelegateTo, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,13 @@
+// NIST Control ID: AC-6
+// Qoida nomi: AdminSDHolder ob'ekti manipulyatsiyasi
+// Tavsif: Active Directory'da AdminSDHolder ob'ekti ruxsatnomalarining o'zgarishini aniqlaydi. 
+// Bu tajovuzkorlar imtiyozli akkauntlar ustidan doimiy nazoratni saqlab qolish uchun ishlatadigan usuldir.
+// MITRE ATT&CK: T1098 - Account Manipulation
+
+FROM updive-win-*
+| WHERE event.code == "5136"
+  AND winlog.event_data.ObjectDN LIKE "*CN=AdminSDHolder,CN=System,DC=*"
+| STATS 
+    tamper_count = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.ObjectDN, winlog.event_data.AttributeValue, @timestamp
+| SORT @timestamp DESC

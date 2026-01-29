@@ -1,0 +1,13 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Shubhali Scheduled Task yaratilishi (Persistence)
+// Tavsif: Tizimda "schtasks.exe" yoki PowerShell orqali yangi vazifa yaratilganini aniqlaydi. 
+// Bu tajovuzkorlar tizimda uzoq vaqt qolish (persistence) uchun foydalanadigan asosiy usuldir.
+// MITRE ATT&CK: T1053.005 - Scheduled Task/Job: Scheduled Task
+
+FROM updive-win-*, updive-audit-*
+| WHERE (process.name == "schtasks.exe" AND process.command_line LIKE "*/create*")
+  OR (process.name == "powershell.exe" AND process.command_line LIKE "*New-ScheduledTask*")
+| STATS 
+    task_details = MAX(process.command_line) 
+  BY host.name, user.name, process.name, @timestamp
+| SORT @timestamp DESC

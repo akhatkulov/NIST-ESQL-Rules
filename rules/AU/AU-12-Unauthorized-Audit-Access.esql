@@ -1,0 +1,14 @@
+// NIST Control ID: AU-12
+// Qoida nomi: Audit fayllariga ruxsatsiz kirish urinishi
+// Tavsif: Windows (.evtx) yoki Linux (/var/log/*) log fayllariga tizimga tegishli bo'lmagan 
+// shubhali jarayonlar (masalan, cmd.exe, powershell.exe, python, sh) tomonidan kirish urinishlarini aniqlaydi.
+// MITRE ATT&CK: T1083 - File and Directory Discovery
+
+FROM updive-win-*, updive-audit-*
+| WHERE (file.path LIKE "*.evtx" OR file.path LIKE "/var/log/*")
+  AND process.name IN ("cmd.exe", "powershell.exe", "python.exe", "python", "sh", "bash", "curl", "wget")
+  AND event.type IN ("access", "read")
+| STATS 
+    access_count = COUNT(*) 
+  BY host.name, user.name, file.path, process.name, @timestamp
+| SORT @timestamp DESC

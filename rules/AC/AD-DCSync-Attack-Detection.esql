@@ -1,0 +1,18 @@
+// NIST Control ID: AC-6 - [ULTIMATE VERSION]
+// Qoida nomi: Mukammal DCSync xuruji aniqlanishi (AD Hash Dumping)
+// Tavsif: Ma'lumotlar bazasini replikatsiya qilish huquqi bilan bog'liq barcha GUIDlar tahlili orqali 
+// AD parollarini masofadan o'g'irlash urinishlarini aniqlaydi.
+// MITRE ATT&CK: T1003.006 - OS Credential Dumping: DCSync
+
+FROM updive-win-*
+| WHERE event.code == "4662" 
+  AND (
+    winlog.event_data.Properties LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes
+    OR winlog.event_data.Properties LIKE "*1131f6ab-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes-All
+    OR winlog.event_data.Properties LIKE "*89e95b03-2049-11d1-9970-00c04fb984f9*" // DS-Replication-Get-Changes-In-Filtered-Set
+  )
+  AND NOT user.name LIKE "*$" // Domain Controller bo'lmagan shubhali akkauntlar
+| STATS 
+    attack_count = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.ObjectName, source.ip, @timestamp
+| SORT @timestamp DESC

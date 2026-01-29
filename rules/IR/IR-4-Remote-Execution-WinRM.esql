@@ -1,0 +1,13 @@
+// NIST Control ID: IR-4
+// Qoida nomi: WinRM orqali shubhali masofaviy boshqaruv
+// Tavsif: PowerShell Remoting (WinRM) orqali tizimga kirish va buyruqlar bajarilishini aniqlaydi. 
+// Bu administratorlar tomonidan ishlatilishi mumkin, lekin tajovuzkorlar uchun ham qulay "lateral movement" yo'lidir.
+// MITRE ATT&CK: T1021.006 - Remote Services: Windows Remote Management
+
+FROM updive-win-*
+| WHERE process.name == "wsmprovhost.exe" 
+  OR (event.code == "4624" AND winlog.event_data.LogonType == "3" AND winlog.event_data.AuthenticationPackageName == "Kerberos" AND winlog.event_data.LogonProcessName == "Winlogon\WinRM")
+| STATS 
+    event_count = COUNT(*) 
+  BY host.name, user.name, source.ip, @timestamp
+| SORT @timestamp DESC

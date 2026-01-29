@@ -1,0 +1,17 @@
+// NIST Control ID: IR-4
+// Qoida nomi: SMB orqali Lateral Movement (Psexec/WMI)
+// Tavsif: Tarmoq ichida "Psexec" yoki "WMI" orqali bir kompyuterdan ikkinchisiga masofadan buyruq yuborishni aniqlaydi. 
+// Bu tajovuzkorlar tarmoq bo'ylab harakatlanish (lateral movement) uchun foydalanadigan asosiy usullardir.
+// MITRE ATT&CK: T1021.002 - Remote Services: SMB/Windows Admin Shares
+
+FROM updive-win-*
+| WHERE event.code == "4688"
+  AND (
+    process.name IN ("PsExec.exe", "PsExec64.exe") 
+    OR (process.parent.name == "services.exe" AND process.name == "cmd.exe") // Psexec remote execution pattern
+    OR (process.parent.name == "wmiprvse.exe" AND process.name IN ("cmd.exe", "powershell.exe")) // WMI remote execution
+  )
+| STATS 
+    execution_count = COUNT(*) 
+  BY host.name, user.name, process.name, process.command_line, @timestamp
+| SORT @timestamp DESC

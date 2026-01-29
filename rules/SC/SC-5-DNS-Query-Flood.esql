@@ -1,0 +1,13 @@
+// NIST Control ID: SC-5
+// Qoida nomi: DNS so'rovlari oqimi (DNS Flood / DoS)
+// Tavsif: Bitta IP manzildan noodatiy ravishda juda ko'p DNS so'rovlari yuborilishini aniqlaydi. 
+// Bu tarmoqqa Denial-of-Service (DoS) hujumi yoki botnet faolligini anglatadi.
+// MITRE ATT&CK: T1498.001 - Network Denial of Service: Direct Network Flood
+
+FROM updive-packet-*
+| WHERE event.dataset == "network_traffic.dns"
+| STATS 
+    query_count = COUNT(*) 
+  BY source.ip, host.name
+| WHERE query_count > 1000 // 1 ta tahlil vaqti ichida 1000 tadan ko'p so'rov
+| SORT query_count DESC

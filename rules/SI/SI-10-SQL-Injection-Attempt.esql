@@ -1,0 +1,22 @@
+// NIST Control ID: SI-10
+// Qoida nomi: Mukammallashgan SQL Injection urinishlari (SQLi)
+// Tavsif: HTTP so'rovlarida ma'lumotlar bazasiga hujum qilish uchun ishlatiladigan 
+// murakkab SQL buyruqlari va mantiqiy amallarni aniqlaydi. 
+// MITRE ATT&CK: T1190 - Exploit Public-Facing Application
+
+FROM updive-file-*
+| WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
+| WHERE url.query LIKE "*SELECT*" 
+  OR url.query LIKE "*UNION*" 
+  OR url.query LIKE "*DROP*"
+  OR url.query LIKE "*UPDATE*"
+  OR url.query LIKE "*DELETE*"
+  OR url.query LIKE "*--*"
+  OR url.query LIKE "*' OR '1'='1*"
+  OR url.query LIKE "*information_schema*"
+  OR url.query LIKE "*pg_sleep*" // PostgreSQL sleep/Time-based
+  OR url.query LIKE "*waitfor delay*" // MSSQL sleep/Time-based
+| STATS 
+    attack_count = COUNT(*) 
+  BY source.ip, url.path, url.query, user_agent.original, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,17 @@
+// NIST Control ID: SI-3
+// Qoida nomi: Windows Defender yoki xavfsizlik xizmatlarining o'chirilishi
+// Tavsif: Tizimdagi xavfsizlik uchun muhim bo'lgan xizmatlar (WinDefend, Elastic Agent va boshqalar)
+// o'chirilganligini yoki to'xtatilganligini aniqlaydi.
+// MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
+
+FROM updive-win-*
+| WHERE event.code == "7040" 
+  AND (
+    service.name LIKE "*WinDefend*" 
+    OR service.name LIKE "*Elastic*" 
+    OR service.name LIKE "*Sysmon*"
+    OR service.name LIKE "*MpsSvc*" // Windows Firewall
+  )
+  AND (winlog.event_data.Status == "disabled" OR winlog.event_data.Status == "stopped")
+| STATS count() BY host.name, user.name, service.name, winlog.event_data.Status, @timestamp
+| SORT @timestamp DESC

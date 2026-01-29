@@ -1,0 +1,18 @@
+// NIST Control ID: SI-4
+// Qoida nomi: AMSI Bypass (Anti-Malware Scan Interface) urinishi
+// Tavsif: PowerShell seanslarida AMSI xavfsizlik mexanizmini chetlab o'tishga urinishlarni aniqlaydi. 
+// Bu zararli skriptlarni antivirus filtrlarisiz ishga tushirish uchun ishlatiladi.
+// MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
+
+FROM updive-win-*
+| WHERE event.dataset == "windows.powershell_operative"
+  AND (
+    powershell.file.script_block_text LIKE "*amsiInitFailed*"
+    OR powershell.file.script_block_text LIKE "*amsiContext*"
+    OR powershell.file.script_block_text LIKE "*[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils')*"
+    OR powershell.file.script_block_text LIKE "*NonPublic,Static*"
+  )
+| STATS 
+    attempt_count = COUNT(*) 
+  BY host.name, user.name, powershell.file.script_block_text, @timestamp
+| SORT @timestamp DESC

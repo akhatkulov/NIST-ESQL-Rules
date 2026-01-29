@@ -1,0 +1,17 @@
+// NIST Control ID: CM-5
+// Qoida nomi: Oddiy foydalanuvchilar tomonidan ma'muriy asboblar ishlatilishi
+// Tavsif: Admin huquqiga ega bo'lmagan foydalanuvchilar tomonidan "regedit.exe", "dsa.msc" (AD), 
+// "secpol.msc" kabi ma'muriy konfiguratsiya asboblari ishga tushirilganini aniqlaydi. 
+// MITRE ATT&CK: T1069 - Permission Groups Discovery
+
+FROM updive-win-*, updive-audit-*
+| WHERE process.name IN ("regedit.exe", "mmc.exe", "dsa.msc", "secpol.msc", "gpedit.msc", "taskmgr.exe")
+  AND NOT (
+    user.name LIKE "*Admin*" 
+    OR user.name == "SYSTEM" 
+    OR user.name == "network service"
+  )
+| STATS 
+    process_path = MAX(process.executable) 
+  BY host.name, user.name, process.name, @timestamp
+| SORT @timestamp DESC

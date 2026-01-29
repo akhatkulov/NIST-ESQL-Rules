@@ -1,0 +1,15 @@
+// NIST Control ID: SC-7
+// Qoida nomi: Cryptomining (Kriptovalyuta qazib olish) tarmog'i aniqlanishi
+// Tavsif: Ma'lum bo'lgan kriptomining portlari yoki hovuzlari (pools) bilan bog'liq tarmoq trafigini aniqlaydi. 
+// Bu tizim resurslaridan ruxsatsiz foydalanilayotganini ko'rsatadi.
+// MITRE ATT&CK: T1496 - Resource Hijacking: Endpoint Cryptomining
+
+FROM updive-packet-*
+| WHERE destination.port IN (3333, 4444, 5555, 6666, 7777, 8888, 9999, 14444)
+  OR dns.question.name LIKE "*pool.supportxmr.com*"
+  OR dns.question.name LIKE "*nanopool*"
+  OR dns.question.name LIKE "*nicehash*"
+| STATS 
+    traffic_count = COUNT(*) 
+  BY source.ip, destination.ip, destination.port, dns.question.name, @timestamp
+| SORT @timestamp DESC

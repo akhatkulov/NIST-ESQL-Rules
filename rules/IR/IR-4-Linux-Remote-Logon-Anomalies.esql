@@ -1,0 +1,14 @@
+// NIST Control ID: IR-4
+// Qoida nomi: Linux masofaviy kirish anomaliyalari (SSH/Telnet)
+// Tavsif: Linux tizimlariga SSH orqali g'ayritabiiy soatlarda yoki muvaffaqiyatsiz urinishlardan keyin 
+// muvaffaqiyatli kirishni aniqlaydi. 
+// MITRE ATT&CK: T1021.004 - Remote Services: SSH
+
+FROM updive-audit-*
+| WHERE event.dataset == "linux.audit"
+  AND event.action == "logged-in"
+  AND network.protocol IN ("ssh", "telnet")
+| STATS 
+    logon_count = COUNT(*) 
+  BY host.name, user.name, source.ip, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,20 @@
+// NIST Control ID: IR-4
+// Qoida nomi: RDP orqali Lateral Movement harakatlari (Logon Type 10)
+// Tavsif: Masofaviy ish stoli (RDP) orqali tizimga kirishni aniqlaydi. 
+// Ichki tarmoqdan tashqaridagi IP manzillardan kelgan ulanishlar shubhali deb hisoblanadi.
+// MITRE ATT&CK: T1021.001 - Remote Services: Remote Desktop Protocol
+
+FROM updive-win-*
+| WHERE event.code == "4624" 
+  AND winlog.event_data.LogonType == "10"               // RDP orqali kirish turi
+  AND NOT (
+    source.ip LIKE "10.*.*.*" 
+    OR source.ip LIKE "192.168.*.*" 
+    OR source.ip LIKE "127.0.0.1" 
+    OR source.ip == "::1"
+  )
+| STATS 
+    logon_count = COUNT(*),
+    target_host = MAX(host.name)
+  BY user.name, source.ip, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,13 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Web-serverdan shubhali buyruqlar bajarilishi (Web Shell)
+// Tavsif: IIS (w3wp.exe) yoki Apache/Nginx (httpd/nginx) serverlari tomonidan 
+// "cmd.exe" yoki "powershell.exe" ishga tushirilganini aniqlaydi. Bu odatda Web Shell belgisidir.
+// MITRE ATT&CK: T1505.003 - Server Software Component: Web Shell
+
+FROM updive-win-*, updive-audit-*
+| WHERE process.parent.name IN ("w3wp.exe", "httpd.exe", "nginx.exe", "php-cgi.exe")
+  AND process.name IN ("cmd.exe", "powershell.exe", "sh", "bash", "whoami")
+| STATS 
+    count() 
+  BY host.name, user.name, process.parent.name, process.name, process.command_line, @timestamp
+| SORT @timestamp DESC

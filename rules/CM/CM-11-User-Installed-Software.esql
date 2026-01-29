@@ -1,0 +1,14 @@
+// NIST Control ID: CM-11
+// Qoida nomi: Ruxsatsiz dasturiy ta'minot o'rnatilishi
+// Tavsif: MSI paketlari yoki MSIExec orqali yangi dasturlar o'rnatilganini aniqlaydi. 
+// Foydalanuvchilar tomonidan ruxsatsiz dasturlar o'rnatilishi xavfsizlikka tahdid solishi mumkin.
+// MITRE ATT&CK: T1204.002 - User Execution: Malicious File
+
+FROM updive-win-*, updive-audit-*
+| WHERE (process.name == "msiexec.exe" AND process.command_line LIKE "*/i*")
+  OR (event.code == "11" AND winlog.channel == "Application" AND winlog.provider_name == "MsiInstaller")
+| STATS 
+    install_command = MAX(process.command_line),
+    event_count = COUNT(*)
+  BY host.name, user.name, process.name, @timestamp
+| SORT @timestamp DESC

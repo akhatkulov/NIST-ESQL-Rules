@@ -1,0 +1,18 @@
+// NIST Control ID: SI-10
+// Qoida nomi: Cross-Site Scripting (XSS) urinishlarini aniqlash
+// Tavsif: HTTP so'rovlarida HTML teglar yoki JavaScript kodlari (script, alert, onerror) 
+// borligini aniqlaydi. Bu brauzerlar orqali foydalanuvchilar ma'lumotlarini o'g'irlash harakatidir.
+// MITRE ATT&CK: T1189 - Drive-By Compromise
+
+FROM updive-file-*
+| WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
+| WHERE url.query LIKE "*<script>*" 
+  OR url.query LIKE "*javascript:*" 
+  OR url.query LIKE "*alert(*" 
+  OR url.query LIKE "*onerror=*"
+  OR url.query LIKE "*onload=*"
+  OR url.query LIKE "*%3Cscript%3E*" // URL encoded <script>
+| STATS 
+    attack_count = COUNT(*) 
+  BY source.ip, url.path, url.query, user_agent.original, @timestamp
+| SORT @timestamp DESC

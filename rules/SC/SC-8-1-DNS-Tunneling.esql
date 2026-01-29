@@ -1,0 +1,17 @@
+// NIST Control ID: SC-8(1)
+// Qoida nomi: Ehtimoliy DNS Tunneling xavfi
+// Tavsif: DNS so'rovlaridagi anomal uzunlikdagi doman ismlarini aniqlaydi. 
+// Bu odatda ma'lumotlarni yashirin olib chiqish yoki C2 (Command & Control) aloqasi uchun ishlatiladi.
+// MITRE ATT&CK: T1048.003 - Exfiltration Over Alternative Protocol: DNS
+
+FROM updive-packet-*
+| WHERE event.dataset == "network_traffic.dns"
+| EVAL query_len = LENGTH(dns.question.name)
+| WHERE query_len > 100
+| STATS 
+    avg_len = AVG(query_len), 
+    query_count = COUNT_IF(query_len > 100),
+    total_queries = COUNT(*)
+  BY host.name, dns.question.registered_domain, source.ip
+| WHERE query_count > 20
+| SORT query_count DESC

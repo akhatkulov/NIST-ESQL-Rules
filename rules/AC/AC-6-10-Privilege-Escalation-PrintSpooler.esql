@@ -1,0 +1,13 @@
+// NIST Control ID: AC-6(10)
+// Qoida nomi: PrintSpooler orqali imtiyozlarni oshirish (Privilege Escalation)
+// Tavsif: "spoolsv.exe" jarayoni (Print Spooler) kutilmagan farzand jarayonlarni (child processes) 
+// boshlaganini aniqlaydi. Bu odatda PrintNightmare kabi exploitlar qo'llanilganini anglatadi.
+// MITRE ATT&CK: T1068 - Exploitation for Privilege Escalation
+
+FROM updive-win-*, updive-audit-*
+| WHERE process.parent.name == "spoolsv.exe" 
+  AND NOT process.name IN ("conhost.exe", "WerFault.exe")
+| STATS 
+    count() 
+  BY host.name, user.name, process.name, process.command_line, @timestamp
+| SORT @timestamp DESC

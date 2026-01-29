@@ -1,0 +1,16 @@
+// NIST Control ID: SC-7
+// Qoida nomi: Katta hajmdagi ma'lumot uzatilishini aniqlash (Exfiltration)
+// Tavsif: Ichki tarmoqdan tashqi (Internet) tarmoqqa bitta sessiya davomida 
+// noodatiy katta hajmdagi (masalan, > 500MB) ma'lumot uzatilishini aniqlaydi.
+// MITRE ATT&CK: T1041 - Exfiltration Over C2 Channel
+
+FROM updive-packet-*
+| WHERE NOT destination.ip LIKE "10.*.*.*" 
+  AND NOT destination.ip LIKE "192.168.*.*"
+  AND destination.ip != "127.0.0.1"
+| STATS 
+    total_bytes_sent = SUM(source.bytes)
+  BY source.ip, destination.ip, host.name
+| EVAL mb_sent = total_bytes_sent / 1024 / 1024
+| WHERE mb_sent > 500 // 500 MB dan ko'p ma'lumot
+| SORT mb_sent DESC

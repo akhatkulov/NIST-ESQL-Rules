@@ -1,0 +1,13 @@
+// NIST Control ID: AU-6(1)
+// Qoida nomi: Audit loglarining o'chirilishini aniqlash
+// Tavsif: Windows yoki Linux tizimlarida xavfsizlik loglari o'chirilganligini aniqlaydi. 
+// Bu tajovuzkorlar o'z izlarini yashirish uchun ishlatadigan keng tarqalgan usuldir.
+// MITRE ATT&CK: T1070.001 - Indicator Removal: Clear Windows Event Logs
+
+FROM updive-win-*, updive-audit-*
+| WHERE event.code == "1102"                                   // Windows: Security Log o'chirildi
+  OR (event.dataset == "linux.audit" AND event.action == "cleared-log") // Linux: Audit log o'chirildi
+  OR (event.action == "log-cleared")                           // Umumiy log o'chirish signali
+  OR (winlog.channel == "Security" AND event.code == "1100")   // EventLog xizmati to'xtatildi
+| STATS event_count = COUNT(*) BY host.name, user.name, event.code, event.action, @timestamp
+| SORT @timestamp DESC

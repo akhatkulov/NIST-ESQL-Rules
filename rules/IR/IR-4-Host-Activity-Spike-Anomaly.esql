@@ -1,0 +1,12 @@
+// NIST Control ID: IR-4
+// Qoida nomi: Host faolligining keskin ortishi (Anomaly Spike)
+// Tavsif: Bitta hostdan kelayotgan loglar hajmining g'ayritabiiy darajada ortishini aniqlaydi. 
+// Bu odatda tizimning buzib kirilganini, botnetga aylanganini yoki jiddiy nosozlikni (incident) bildiradi.
+// MITRE ATT&CK: T1491 - Endpoint Denial of Service (Indirect)
+
+FROM updive-*
+| STATS 
+    log_count = COUNT(*) 
+  BY host.name
+| WHERE log_count > 10000 // Oddiy holatga nisbatan juda katta hajm (adjust based on baseline)
+| SORT log_count DESC

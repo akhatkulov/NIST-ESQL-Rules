@@ -1,0 +1,19 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Shubhali DLL Sideloading harakatlari
+// Tavsif: Qonuniy Windows dasturlari tomonidan kutilmagan va imzosiz DLL fayllarining 
+// yuklanishini aniqlaydi. Bu usul antiviruslarni aylanib o'tish uchun ishlatiladi.
+// MITRE ATT&CK: T1574.002 - Hijack Execution Flow: DLL Side-Loading
+
+FROM updive-win-*
+| WHERE event.code == "7" // Sysmon: Image loaded
+  AND NOT file.code_signature.signed == true
+  AND (
+    file.path LIKE "*C:\Users\*" 
+    OR file.path LIKE "*C:\ProgramData\*" 
+    OR file.path LIKE "*\Temp\*"
+  )
+  AND process.executable LIKE "C:\Windows\*"
+| STATS 
+    load_count = COUNT(*) 
+  BY host.name, user.name, process.name, file.name, file.path, @timestamp
+| SORT @timestamp DESC

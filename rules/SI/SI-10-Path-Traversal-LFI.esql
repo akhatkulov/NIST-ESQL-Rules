@@ -1,0 +1,18 @@
+// NIST Control ID: SI-10
+// Qoida nomi: Path Traversal va Local File Inclusion (LFI) aniqlash
+// Tavsif: HTTP so'rovlarida maxfiy tizim fayllariga (passwd, win.ini, boot.ini) 
+// ruxsatsiz kirish urinishlarini aniqlaydi. 
+// MITRE ATT&CK: T1083 - File and Directory Discovery
+
+FROM updive-file-*
+| WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
+| WHERE url.path LIKE "*../*" 
+  OR url.query LIKE "*../*"
+  OR url.query LIKE "*/etc/passwd*"
+  OR url.query LIKE "*win.ini*"
+  OR url.query LIKE "*/proc/self/*"
+  OR url.query LIKE "*%2e%2e%2f*" // URL encoded ../
+| STATS 
+    traversal_count = COUNT(*) 
+  BY source.ip, url.path, url.query, host.name, @timestamp
+| SORT @timestamp DESC

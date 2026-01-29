@@ -1,0 +1,16 @@
+// NIST Control ID: CM-8
+// Qoida nomi: Yangi tarmoq interfeysi yoki USB qurilma qo'shilishi
+// Tavsif: Tizimga yangi tarmoq adapterlari yoki USB saqlash qurilmalari ulanganini aniqlaydi. 
+// Bu apparat darajasidagi ruxsatsiz o'zgarishlarni yoki ma'lumotlarni o'g'irlash harakatlarini ko'rsatishi mumkin.
+// MITRE ATT&CK: T1200 - Hardware Additions
+
+FROM updive-win-*
+| WHERE winlog.channel == "System"
+  AND (
+    (event.code == "20001" AND winlog.provider_name LIKE "*PnpMgr*") // Driver installation
+    OR (event.code == "64" AND winlog.provider_name LIKE "*NetworkProfile*") // New network connection
+  )
+| STATS 
+    device_details = MAX(winlog.event_data.param1) 
+  BY host.name, event.code, winlog.provider_name, @timestamp
+| SORT @timestamp DESC

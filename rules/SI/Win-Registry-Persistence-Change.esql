@@ -1,0 +1,17 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Shubhali Registry o'zgarishi (Persistence)
+// Tavsif: Windows Registry'ning avtomatik yuklanish qismlarida (Run keys, Winlogon) o'zgarishlarni aniqlaydi. 
+// Bu zararli dasturlar tizim qayta yonganda ishga tushishi uchun foydalanadigan usuldir.
+// MITRE ATT&CK: T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder
+
+FROM updive-win-*
+| WHERE event.code == "13" // Sysmon Event ID 13: RegistryValueSet
+  AND (
+    registry.path LIKE "*\\Microsoft\\Windows\\CurrentVersion\\Run*" 
+    OR registry.path LIKE "*\\Microsoft\\Windows\\CurrentVersion\\RunOnce*"
+    OR registry.path LIKE "*\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell*"
+  )
+| STATS 
+    mod_count = COUNT(*) 
+  BY host.name, user.name, registry.path, registry.value, @timestamp
+| SORT @timestamp DESC

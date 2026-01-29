@@ -1,0 +1,19 @@
+// NIST Control ID: AC-2
+// Qoida nomi: Kritik AD guruhlari a'zoligi o'zgarishi (Ultimate Monitoring)
+// Tavsif: "Schema Admins", "Enterprise Admins", "Account Operators", "Backup Operators" 
+// kabi o'ta nozik guruhlarga foydalanuvchi qo'shilishini aniqlaydi.
+// MITRE ATT&CK: T1098 - Account Manipulation
+
+FROM updive-win-*
+| WHERE event.code IN ("4728", "4732", "4756")
+  AND (
+    winlog.event_data.TargetUserName LIKE "*Schema Admins*"
+    OR winlog.event_data.TargetUserName LIKE "*Enterprise Admins*"
+    OR winlog.event_data.TargetUserName LIKE "*Account Operators*"
+    OR winlog.event_data.TargetUserName LIKE "*Backup Operators*"
+    OR winlog.event_data.TargetUserName LIKE "*Server Operators*"
+  )
+| STATS 
+    add_count = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.MemberName, winlog.event_data.TargetUserName, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,14 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Windows Process Injection (Sysmon orqali)
+// Tavsif: Bir jarayon boshqa jarayon xotirasiga kod yozishini (CreateRemoteThread) aniqlaydi. 
+// Bu ko'pincha zararli kodni qonuniy jarayonlar (masalan, explorer.exe) ichiga yashirish uchun ishlatiladi.
+// MITRE ATT&CK: T1055 - Process Injection
+
+FROM updive-win-*
+| WHERE event.code == "8" // Sysmon Event ID 8: CreateRemoteThread
+  AND NOT process.executable LIKE "C:\\Windows\\System32\\*"
+  AND NOT process.target.executable LIKE "C:\\Windows\\System32\\*"
+| STATS 
+    injection_count = COUNT(*) 
+  BY host.name, user.name, process.name, process.target.name, @timestamp
+| SORT @timestamp DESC

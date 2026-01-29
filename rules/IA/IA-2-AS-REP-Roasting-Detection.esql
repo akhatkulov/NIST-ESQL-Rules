@@ -1,0 +1,15 @@
+// NIST Control ID: IA-2
+// Qoida nomi: AS-REP Roasting hujumi aniqlanishi
+// Tavsif: "Do not require Kerberos preauthentication" sozlamasi yoqilgan foydalanuvchilar biletlarining 
+// shubhali so'ralishini aniqlaydi. Bu orqali parollarni offlayn buzish mumkin.
+// MITRE ATT&CK: T1558.004 - Steal or Forge Kerberos Tickets: AS-REP Roasting
+
+FROM updive-win-*
+| WHERE event.code == "4768" // A Kerberos authentication ticket (TGT) was requested
+  AND winlog.event_data.PreAuthType == "0" // Pre-authentication not required
+  AND winlog.event_data.Status == "0x0"   // Successful request
+  AND NOT user.name LIKE "*$"             // Kompyuter akkaunti emas
+| STATS 
+    attempt_count = COUNT(*) 
+  BY source.ip, user.name, winlog.event_data.TicketEncryptionType, @timestamp
+| SORT @timestamp DESC

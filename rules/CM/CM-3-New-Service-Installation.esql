@@ -1,0 +1,13 @@
+// NIST Control ID: CM-3
+// Qoida nomi: Yangi Windows servisining yaratilishi (Persistence)
+// Tavsif: Tizimda yangi servis yaratilganini aniqlaydi. 
+// Tajovuzkorlar tizimda barqaror qolish (persistence) uchun ko'pincha zararli servislar yaratishadi.
+// MITRE ATT&CK: T1543.003 - Create or Modify System Process: Windows Service
+
+FROM updive-win-*
+| WHERE event.code == "7045" // A new service was installed in the system
+  OR (event.code == "4697" AND winlog.channel == "Security")
+| STATS 
+    service_details = MAX(winlog.event_data.ServiceFileName) 
+  BY host.name, user.name, winlog.event_data.ServiceName, winlog.event_data.ServiceType, @timestamp
+| SORT @timestamp DESC

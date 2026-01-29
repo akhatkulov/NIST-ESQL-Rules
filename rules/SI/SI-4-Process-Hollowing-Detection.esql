@@ -1,0 +1,15 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Process Hollowing (Xotira manipulyatsiyasi) aniqlanishi
+// Tavsif: Bir jarayonning xotira qismi boshqa zararli kod bilan almashtirilganini (Process Hollowing) aniqlaydi. 
+// Bu usul zararli dasturlarni xavfsiz jarayonlar (masalan, svchost.exe) niqobi ostida ishga tushiradi.
+// MITRE ATT&CK: T1055.012 - Process Injection: Process Hollowing
+
+FROM updive-win-*
+| WHERE event.code == "1" // Process Creation
+  AND process.executable LIKE "C:\Windows\System32\*"
+  AND NOT process.parent.executable LIKE "C:\Windows\*"
+  AND NOT process.parent.executable LIKE "C:\Program Files\*"
+| STATS 
+    count() 
+  BY host.name, user.name, process.name, process.parent.name, process.command_line, @timestamp
+| SORT @timestamp DESC

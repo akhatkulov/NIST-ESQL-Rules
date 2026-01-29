@@ -1,0 +1,13 @@
+// NIST Control ID: IA-8(4)
+// Qoida nomi: Shubhali ochiq matnli (Cleartext) autentifikatsiya protokollari
+// Tavsif: Tarmoqda Telnet, FTP yoki HTTP Basic Auth kabi shifrlanmagan protokollar orqali 
+// kirish urunishlarini aniqlaydi. Bu parollarning o'g'irlanishiga sabab bo'ladi.
+// MITRE ATT&CK: T1040 - Network Sniffing
+
+FROM updive-packet-*
+| WHERE network.protocol IN ("telnet", "ftp") 
+  OR (destination.port == 80 AND network.protocol == "http")
+| STATS 
+    usage_count = COUNT(*) 
+  BY source.ip, destination.ip, network.protocol, destination.port, @timestamp
+| SORT @timestamp DESC

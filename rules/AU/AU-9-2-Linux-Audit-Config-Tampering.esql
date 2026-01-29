@@ -1,0 +1,14 @@
+// NIST Control ID: AU-9(2)
+// Qoida nomi: Linux Audit konfiguratsiyasining o'zgartirilishi
+// Tavsif: Linux tizimidagi audit qoidalari (`audit.rules`) yoki asosiy konfiglar (`auditd.conf`) 
+// o'zgartirilganini aniqlaydi. Bu tajovuzkorlar tomonidan monitoringni cheklash harakatidir.
+// MITRE ATT&CK: T1562.006 - Impair Defenses: Indicator Blocking
+
+FROM updive-audit-*
+| WHERE file.path IN ("/etc/audit/audit.rules", "/etc/audit/auditd.conf", "/etc/audit/rules.d/*")
+  AND event.type IN ("change", "deletion", "creation")
+  AND NOT user.name == "root"
+| STATS 
+    mod_count = COUNT(*) 
+  BY host.name, user.name, file.path, process.name, @timestamp
+| SORT @timestamp DESC

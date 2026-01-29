@@ -1,0 +1,15 @@
+// NIST Control ID: SI-4
+// Qoida nomi: Linux GTFOBins suiiste'moli orqali imtiyozlarni oshirish
+// Tavsif: "find", "vim", "perl" kabi qonuniy dasturlar orqali tizim buyruqlari bajarilishini aniqlaydi. 
+// Tajovuzkorlar ushbu usuldan foydalanib root huquqiga ega bo'lishlari mumkin.
+// MITRE ATT&CK: T1548.003 - Abuse Elevation Control Mechanism: Sudo and Sudo Caching
+
+FROM updive-audit-*
+| WHERE (process.name == "find" AND process.command_line LIKE "*-exec*")
+  OR (process.name == "vim" AND process.command_line LIKE "*-c*")
+  OR (process.name == "perl" AND process.command_line LIKE "*-e*")
+  OR (process.name == "python" AND process.command_line LIKE "*-c*")
+| STATS 
+    command_details = MAX(process.command_line) 
+  BY host.name, user.name, process.name, @timestamp
+| SORT @timestamp DESC

@@ -1,0 +1,12 @@
+// NIST Control ID: SI-4
+// Qoida nomi: WMI orqali barqarorlik (Persistence) yaratish
+// Tavsif: WMI (Windows Management Instrumentation) Event Filter yoki Consumer yaratilishini aniqlaydi. 
+// Bu tajovuzkorlar tizimda yashirincha barqaror qolishi uchun foydalanadigan usuldir.
+// MITRE ATT&CK: T1546.003 - Event Triggered Execution: Windows Management Instrumentation Event Subscription
+
+FROM updive-win-*
+| WHERE event.code IN ("19", "20", "21") // Sysmon WMI events
+| STATS 
+    wmi_event_count = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.Operation, winlog.event_data.EventNamespace, winlog.event_data.Name, @timestamp
+| SORT @timestamp DESC

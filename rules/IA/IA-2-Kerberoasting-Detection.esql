@@ -1,0 +1,15 @@
+// NIST Control ID: IA-2
+// Qoida nomi: Kerberoasting hujumi aniqlanishi
+// Tavsif: Kerberos servis biletlarining (TGS) shubhali tarzda ko'p so'ralishini aniqlaydi. 
+// Tajovuzkorlar servis akkauntlari parollarini offlayn buzish uchun ushbu biletlarni o'g'irlashadi.
+// MITRE ATT&CK: T1558.003 - Steal or Forge Kerberos Tickets: Kerberoasting
+
+FROM updive-win-*
+| WHERE event.code == "4769" // A Kerberos service ticket was requested
+  AND winlog.event_data.TicketOptions == "0x40810000" // RC4 encryption (weak)
+  AND NOT winlog.event_data.ServiceName LIKE "*$"
+| STATS 
+    ticket_count = COUNT(*) 
+  BY user.name, source.ip, winlog.event_data.ServiceName, @timestamp
+| WHERE ticket_count > 10 // Qisqa vaqtda ko'p bilet so'ralishi
+| SORT @timestamp DESC

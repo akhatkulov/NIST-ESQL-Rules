@@ -1,0 +1,16 @@
+// NIST Control ID: AC-16
+// Qoida nomi: Shubhali Group Policy (GPO) o'zgarishi
+// Tavsif: Active Directory'da Group Policy ob'ektlarining yaratilishi yoki o'zgartirilishini aniqlaydi. 
+// GPO orqali tajovuzkorlar butun tarmoqqa zararli dastur tarqatishlari mumkin.
+// MITRE ATT&CK: T1484.001 - Domain Policy Modification: Group Policy Modification
+
+FROM updive-win-*
+| WHERE event.code IN ("5136", "5137") // Directory Service object was modified/created
+  AND (
+    winlog.event_data.ObjectClass == "groupPolicyContainer"
+    OR winlog.event_data.ObjectDN LIKE "*CN=Policies,CN=System*"
+  )
+| STATS 
+    gpo_mods = COUNT(*) 
+  BY host.name, user.name, winlog.event_data.ObjectDN, winlog.event_data.AttributeValue, @timestamp
+| SORT @timestamp DESC

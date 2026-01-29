@@ -1,0 +1,19 @@
+// NIST Control ID: IA-2(1)
+// Qoida nomi: MFA (Ko'p faktorli autentifikatsiya) aylanib o'tilishini aniqlash
+// Tavsif: Tizimga kirishda MFA ishlatilmagan holatlarni aniqlaydi. 
+// Bu ko'pincha legacy protokollardan foydalanish yoki MFA bypass hujumlarini anglatadi.
+// MITRE ATT&CK: T1556 - Modify Authentication Process
+
+FROM updive-*
+| WHERE event.category == "authentication" 
+  AND event.outcome == "success"
+  AND (
+    // Okta, Azure AD yoki boshqa cloud provayderlar uchun MFA maydonlarini tekshirish
+    okta.debug_context.debug_data.mfa_type IS NULL 
+    OR azure.conditional_access.status == "notApplied"
+  )
+| STATS 
+    logon_count = COUNT(*), 
+    last_logon = MAX(@timestamp) 
+  BY user.name, source.ip, event.provider, @timestamp
+| SORT @timestamp DESC

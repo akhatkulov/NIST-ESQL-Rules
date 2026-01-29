@@ -1,0 +1,14 @@
+// NIST Control ID: SC-7
+// Qoida nomi: DMZ zonadan Ichki tarmoqqa ruxsatsiz ulanish (Zone Violation)
+// Tavsif: DMZ (tashqi dunyoga ochiq) zonadagi serverlardan ichki maxfiy tarmoqqa 
+// to'g'ridan-to'g'ri ulanish urinishlarini aniqlaydi. 
+// MITRE ATT&CK: T1021 - Remote Services
+
+FROM updive-packet-*
+| WHERE source.ip LIKE "172.16.*.*" // DMZ zonasi (misol uchun)
+  AND destination.ip LIKE "10.*.*.*" // Ichki zona
+  AND NOT destination.port IN (80, 443) // Faqat ruxsat berilgan portlardan tashqari
+| STATS 
+    violation_count = COUNT(*) 
+  BY source.ip, destination.ip, destination.port, network.protocol, @timestamp
+| SORT @timestamp DESC
