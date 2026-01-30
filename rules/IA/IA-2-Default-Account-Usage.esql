@@ -4,7 +4,7 @@
 // Bu hisobdorlik (accountability) qoidalariga zid va yuqori xavf tug'diradi.
 // MITRE ATT&CK: T1078.001 - Valid Accounts: Default Accounts
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4624"
   AND (user.name == "Guest" OR user.name == "Administrator")
   AND NOT source.ip == "-"

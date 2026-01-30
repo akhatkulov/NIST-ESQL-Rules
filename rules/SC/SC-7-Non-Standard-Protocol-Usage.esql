@@ -4,7 +4,7 @@
 // ishlatilishini aniqlaydi. Bu odatda xavfsizlik devorlarini (firewalls) aylanib o'tish uchun ishlatiladi.
 // MITRE ATT&CK: T1571 - Non-Standard Port
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE (message LIKE "*ssh*" AND NOT message LIKE "*:22 *")
   OR (message LIKE "*http*" AND NOT (message LIKE "*:80 *" OR message LIKE "*:8080 *" OR message LIKE "*:8888 *"))
   OR (message LIKE "*dns*" AND NOT message LIKE "*:53 *")

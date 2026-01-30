@@ -4,7 +4,7 @@
 // Bu rootkitlar o'rnatilishi yoki tizim darajasida kiber-hujumlarni bildiradi.
 // MITRE ATT&CK: T1547.006 - Boot or Logon Autostart Execution: Kernel Modules and Extensions
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE process.name IN ("insmod", "modprobe", "rmmod")
   OR (event.action == "executed" AND process.command_line LIKE "*modprobe*")
 | STATS 

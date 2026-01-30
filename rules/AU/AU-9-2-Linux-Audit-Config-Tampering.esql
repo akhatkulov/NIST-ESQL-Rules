@@ -4,7 +4,7 @@
 // o'zgartirilganini aniqlaydi. Bu tajovuzkorlar tomonidan monitoringni cheklash harakatidir.
 // MITRE ATT&CK: T1562.006 - Impair Defenses: Indicator Blocking
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE file.path IN ("/etc/audit/audit.rules", "/etc/audit/auditd.conf", "/etc/audit/rules.d/*")
   AND event.type IN ("change", "deletion", "creation")
   AND NOT user.name == "root"

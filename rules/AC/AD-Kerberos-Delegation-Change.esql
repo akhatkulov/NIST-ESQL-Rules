@@ -4,7 +4,7 @@
 // o'zgartirilganini aniqlaydi. Bu tajovuzkorlarga boshqa foydalanuvchilar nomidan ish ko'rish imkonini beradi.
 // MITRE ATT&CK: T1558 - Steal or Forge Kerberos Tickets: Kerberoasting / Delegation
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4738" OR event.code == "4742" // User or Computer account changed
   AND (
     message LIKE "*AllowedToDelegateTo*" 

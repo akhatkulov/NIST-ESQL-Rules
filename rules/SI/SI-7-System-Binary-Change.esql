@@ -4,7 +4,7 @@
 // Bu tizimni buzib kirish yoki backdoor o'rnatish harakati bo'lishi mumkin.
 // MITRE ATT&CK: T1565.001 - Data Manipulation: Stored Data Manipulation
 
-FROM updive-audit-*, updive-win-*
+FROM auditbeat-*, winlogbeat-*
 | WHERE file.path LIKE "C:\\\\Windows\\\\System32\\\\*.exe" 
   OR file.path LIKE "C:\\\\Windows\\\\System32\\\\*.dll"
 | WHERE event.type IN ("change", "deletion", "creation")

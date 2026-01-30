@@ -4,7 +4,7 @@
 // guruhlarga yangi foydalanuvchi qo'shilganini aniqlaydi.
 // MITRE ATT&CK: T1098 - Account Manipulation
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code IN ("4728", "4732", "4756") // Guruhga foydalanuvchi qo'shish kodlari
   AND (
     winlog.event_data.TargetUserName LIKE "*Admin*" 

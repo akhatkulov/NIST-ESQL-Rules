@@ -4,7 +4,7 @@
 // Bu apparat darajasidagi ruxsatsiz o'zgarishlarni yoki ma'lumotlarni o'g'irlash harakatlarini ko'rsatishi mumkin.
 // MITRE ATT&CK: T1200 - Hardware Additions
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE winlog.channel == "System"
   AND (
     (event.code == "20001" AND message LIKE "*PnpMgr*") // Driver installation

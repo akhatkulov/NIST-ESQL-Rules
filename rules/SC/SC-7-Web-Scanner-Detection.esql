@@ -4,7 +4,7 @@
 // orqali veb-saytni skanerlash harakatlarini aniqlaydi. 
 // MITRE ATT&CK: T1595.002 - Active Scanning: Vulnerability Scanning
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*sqlmap*" 
   OR message LIKE "*nikto*" 
   OR message LIKE "*dirbuster*" 

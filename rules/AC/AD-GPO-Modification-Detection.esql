@@ -4,7 +4,7 @@
 // GPO orqali tajovuzkorlar butun tarmoqqa zararli dastur tarqatishlari mumkin.
 // MITRE ATT&CK: T1484.001 - Domain Policy Modification: Group Policy Modification
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code IN ("5136", "5137") // Directory Service object was modified/created
   AND (
     winlog.event_data.TargetUserName LIKE "*groupPolicyContainer*"

@@ -4,7 +4,7 @@
 // Bu tarmoqqa Denial-of-Service (DoS) hujumi yoki botnet faolligini anglatadi.
 // MITRE ATT&CK: T1498.001 - Network Denial of Service: Direct Network Flood
 
-FROM updive-packet-logs
+FROM packetbeat-*
 | WHERE event.dataset == "network_traffic.dns"
 | STATS 
     query_count = COUNT(*) 

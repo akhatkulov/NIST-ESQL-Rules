@@ -4,7 +4,7 @@
 // bajarishga urinishlarni aniqlaydi. Log4Shell (${jndi:}) kabi kritik hujumlarni qamrab oladi.
 // MITRE ATT&CK: T1190 - Exploit Public-Facing Application
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*${jndi:*" 
   OR message LIKE "*$({*" 
   OR message LIKE "*curl *"

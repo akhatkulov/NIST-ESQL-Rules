@@ -4,7 +4,7 @@
 // ishlatilayotganini aniqlaydi. Bu ma'lumotlarning o'g'irlanishiga (Man-in-the-Middle) olib kelishi mumkin.
 // MITRE ATT&CK: T1557 - Adversary-in-the-Middle
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*tls*"
   AND (message LIKE "*SSLv3*" OR message LIKE "*TLS 1.0*" OR message LIKE "*TLS 1.1*")
 | STATS 

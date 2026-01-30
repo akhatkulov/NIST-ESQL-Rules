@@ -4,7 +4,7 @@
 // muvaffaqiyatli kirishni aniqlaydi. 
 // MITRE ATT&CK: T1021.004 - Remote Services: SSH
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE event.action == "logged-in"
   AND (message LIKE "*ssh*" OR message LIKE "*telnet*")
 | STATS 

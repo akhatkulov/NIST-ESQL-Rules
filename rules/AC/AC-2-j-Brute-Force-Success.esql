@@ -4,7 +4,7 @@
 // NTLM relaying belgilari va muvaffaqiyatli kirishlarni kompleks tahlil qiladi.
 // MITRE ATT&CK: T1110 - Brute Force, T1557 - Adversary-in-the-Middle
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code IN ("4624", "4625")
 | EVAL 
     is_fail = CASE(event.code == "4625", 1, 0),

@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar tizimda yashirincha barqaror qolishi uchun foydalanadigan usuldir.
 // MITRE ATT&CK: T1546.003 - Event Triggered Execution: Windows Management Instrumentation Event Subscription
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code IN ("19", "20", "21") // Sysmon WMI events
 | STATS 
     wmi_event_count = COUNT(*) 

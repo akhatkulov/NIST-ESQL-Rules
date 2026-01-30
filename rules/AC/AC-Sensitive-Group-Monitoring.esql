@@ -4,7 +4,7 @@
 // kabi o'ta nozik guruhlarga foydalanuvchi qo'shilishini aniqlaydi.
 // MITRE ATT&CK: T1098 - Account Manipulation
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code IN ("4728", "4732", "4756")
   AND (
     winlog.event_data.TargetUserName LIKE "*Schema Admins*"

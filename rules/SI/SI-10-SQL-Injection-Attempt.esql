@@ -4,7 +4,7 @@
 // murakkab SQL buyruqlari va mantiqiy amallarni aniqlaydi. 
 // MITRE ATT&CK: T1190 - Exploit Public-Facing Application
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*SELECT*" 
   OR message LIKE "*UNION*" 
   OR message LIKE "*DROP*"

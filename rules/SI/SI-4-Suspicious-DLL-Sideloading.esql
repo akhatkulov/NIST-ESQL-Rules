@@ -4,7 +4,7 @@
 // yuklanishini aniqlaydi. Bu usul antiviruslarni aylanib o'tish uchun ishlatiladi.
 // MITRE ATT&CK: T1574.002 - Hijack Execution Flow: DLL Side-Loading
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "7" // Sysmon: Image loaded
   AND (
     message LIKE "*Users*" 

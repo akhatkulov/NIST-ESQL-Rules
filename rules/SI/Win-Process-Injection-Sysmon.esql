@@ -4,7 +4,7 @@
 // Bu ko'pincha zararli kodni qonuniy jarayonlar (masalan, explorer.exe) ichiga yashirish uchun ishlatiladi.
 // MITRE ATT&CK: T1055 - Process Injection
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "8" // Sysmon Event ID 8: CreateRemoteThread
   AND NOT process.executable LIKE "*Windows*System32*"
   AND NOT message LIKE "*Target*Windows*System32*"

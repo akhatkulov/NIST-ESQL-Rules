@@ -4,7 +4,7 @@
 // Foydalanuvchilar tomonidan ruxsatsiz dasturlar o'rnatilishi xavfsizlikka tahdid solishi mumkin.
 // MITRE ATT&CK: T1204.002 - User Execution: Malicious File
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE (process.name == "msiexec.exe" AND process.command_line LIKE "*/i*")
   OR (event.code == "11" AND winlog.channel == "Application" AND message LIKE "*MsiInstaller*")
 | STATS 

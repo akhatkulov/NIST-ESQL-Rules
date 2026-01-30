@@ -4,7 +4,7 @@
 // Bu usul ko'pincha "faylsiz" (fileless) zararli dasturlar yoki kodni yashirish (obfuscation) uchun qo'llaniladi.
 // MITRE ATT&CK: T1059.001 - Command and Scripting Interpreter: PowerShell
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE (event.code == "4104" OR message LIKE "*PowerShell*") 
   AND (
     message LIKE "*System.Reflection.Assembly*"

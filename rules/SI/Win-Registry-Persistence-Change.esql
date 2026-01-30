@@ -4,7 +4,7 @@
 // Bu zararli dasturlar tizim qayta yonganda ishga tushishi uchun foydalanadigan usuldir.
 // MITRE ATT&CK: T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "13" // Sysmon Event ID 13: RegistryValueSet
   AND (
     message LIKE "*CurrentVersion*Run*" 

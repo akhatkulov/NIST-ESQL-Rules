@@ -4,7 +4,7 @@
 // tinglash rejimiga o'tkazilishini (listening) aniqlaydi.
 // MITRE ATT&CK: T1571 - Non-Standard Port
 
-FROM updive-audit-*, updive-win-*
+FROM auditbeat-*, winlogbeat-*
 | WHERE event.type == "start" OR event.code == "3" // Tarmoq ulanishi yoki xizmat boshlanishi
 | WHERE (message LIKE "*:21 *" OR message LIKE "*:22 *" OR message LIKE "*:23 *" OR message LIKE "*:445 *" OR message LIKE "*:3389 *" OR message LIKE "*:1433 *" OR message LIKE "*:3306 *" OR message LIKE "*:5432 *" OR message LIKE "*:8080 *")
   AND NOT user.name IN ("root", "SYSTEM", "network service", "LocalService")

@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar o'z izlarini yashirish uchun ishlatadigan keng tarqalgan usuldir.
 // MITRE ATT&CK: T1070.001 - Indicator Removal: Clear Windows Event Logs
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE event.code == "1102"                                   // Windows: Security Log o'chirildi
   OR (event.action == "cleared-log")                           // Linux: Audit log o'chirildi
   OR (event.action == "log-cleared")                           // Umumiy log o'chirish signali

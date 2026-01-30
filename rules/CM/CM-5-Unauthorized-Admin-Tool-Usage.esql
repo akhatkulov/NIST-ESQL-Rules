@@ -4,7 +4,7 @@
 // "secpol.msc" kabi ma'muriy konfiguratsiya asboblari ishga tushirilganini aniqlaydi. 
 // MITRE ATT&CK: T1069 - Permission Groups Discovery
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE process.name IN ("regedit.exe", "mmc.exe", "dsa.msc", "secpol.msc", "gpedit.msc", "taskmgr.exe")
   AND NOT (
     user.name LIKE "*Admin*" 

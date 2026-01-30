@@ -4,7 +4,7 @@
 // juda ko'p fayllarning nomini o'zgartirish yoki o'chirish harakatini aniqlaydi.
 // MITRE ATT&CK: T1486 - Data Encrypted for Impact
 
-FROM updive-audit-*, updive-win-*
+FROM auditbeat-*, winlogbeat-*
 | WHERE event.type == "change" OR event.action == "renamed"
 | STATS 
     file_changes = COUNT(*) 

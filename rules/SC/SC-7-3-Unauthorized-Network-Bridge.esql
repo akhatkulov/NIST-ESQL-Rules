@@ -4,7 +4,7 @@
 // Bu odatda VPN, SSH tunnel yoki boshqa yashirin aloqa kanallarini bildiradi.
 // MITRE ATT&CK: T1572 - Protocol Tunneling
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*:443 *" 
   AND NOT (message LIKE "*https*" OR message LIKE "*tls*")
 | STATS 

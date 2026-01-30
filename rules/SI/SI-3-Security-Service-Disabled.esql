@@ -4,7 +4,7 @@
 // o'chirilganligini yoki to'xtatilganligini aniqlaydi.
 // MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "7040" 
   AND (
     message LIKE "*WinDefend*" 

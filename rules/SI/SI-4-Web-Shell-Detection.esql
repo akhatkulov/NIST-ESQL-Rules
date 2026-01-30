@@ -4,7 +4,7 @@
 // "cmd.exe" yoki "powershell.exe" ishga tushirilganini aniqlaydi. Bu odatda Web Shell belgisidir.
 // MITRE ATT&CK: T1505.003 - Server Software Component: Web Shell
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE process.parent.name IN ("w3wp.exe", "httpd.exe", "nginx.exe", "php-cgi.exe")
   AND process.name IN ("cmd.exe", "powershell.exe", "sh", "bash", "whoami")
 | STATS 

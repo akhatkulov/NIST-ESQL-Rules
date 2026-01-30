@@ -4,7 +4,7 @@
 // shubhali jarayonlar (masalan, cmd.exe, powershell.exe, python, sh) tomonidan kirish urinishlarini aniqlaydi.
 // MITRE ATT&CK: T1083 - File and Directory Discovery
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE (file.path LIKE "*.evtx" OR file.path LIKE "/var/log/*")
   AND process.name IN ("cmd.exe", "powershell.exe", "python.exe", "python", "sh", "bash", "curl", "wget")
   AND event.type IN ("access", "read")

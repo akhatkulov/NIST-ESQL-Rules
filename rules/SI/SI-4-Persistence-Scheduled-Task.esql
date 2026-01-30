@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar tizimda uzoq vaqt qolish (persistence) uchun foydalanadigan asosiy usuldir.
 // MITRE ATT&CK: T1053.005 - Scheduled Task/Job: Scheduled Task
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE (process.name == "schtasks.exe" AND process.command_line LIKE "*/create*")
   OR (process.name == "powershell.exe" AND process.command_line LIKE "*New-ScheduledTask*")
 | STATS 

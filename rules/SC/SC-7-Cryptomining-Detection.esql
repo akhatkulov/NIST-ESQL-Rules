@@ -4,7 +4,7 @@
 // Bu tizim resurslaridan ruxsatsiz foydalanilayotganini ko'rsatadi.
 // MITRE ATT&CK: T1496 - Resource Hijacking: Endpoint Cryptomining
 
-FROM updive-win-*,updive-audit-*
+FROM winlogbeat-*,auditbeat-*
 | WHERE (message LIKE "*:3333 *" OR message LIKE "*:4444 *" OR message LIKE "*:5555 *" OR message LIKE "*:6666 *" OR message LIKE "*:7777 *" OR message LIKE "*:8888 *" OR message LIKE "*:9999 *" OR message LIKE "*:14444 *")
   OR message LIKE "*pool.supportxmr.com*"
   OR message LIKE "*nanopool*"

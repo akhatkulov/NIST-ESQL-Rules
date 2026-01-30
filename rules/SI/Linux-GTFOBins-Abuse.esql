@@ -4,7 +4,7 @@
 // Tajovuzkorlar ushbu usuldan foydalanib root huquqiga ega bo'lishlari mumkin.
 // MITRE ATT&CK: T1548.003 - Abuse Elevation Control Mechanism: Sudo and Sudo Caching
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE (process.name == "find" AND process.command_line LIKE "*-exec*")
   OR (process.name == "vim" AND process.command_line LIKE "*-c*")
   OR (process.name == "perl" AND process.command_line LIKE "*-e*")

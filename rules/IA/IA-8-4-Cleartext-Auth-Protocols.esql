@@ -4,7 +4,7 @@
 // kirish urunishlarini aniqlaydi. Bu parollarning o'g'irlanishiga sabab bo'ladi.
 // MITRE ATT&CK: T1040 - Network Sniffing
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*telnet*" OR message LIKE "*ftp*" 
   OR message LIKE "*:80 *"
 | STATS 

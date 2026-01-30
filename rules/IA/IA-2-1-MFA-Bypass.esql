@@ -4,7 +4,7 @@
 // Bu ko'pincha legacy protokollardan foydalanish yoki MFA bypass hujumlarini anglatadi.
 // MITRE ATT&CK: T1556 - Modify Authentication Process
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE event.category == "authentication" 
   AND event.outcome == "success"
   AND (

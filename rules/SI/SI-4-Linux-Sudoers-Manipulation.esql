@@ -4,7 +4,7 @@
 // Bu Linux tizimlarida imtiyozlarni (root) doimiy ushlab qolish uchun ishlatiladi.
 // MITRE ATT&CK: T1548.003 - Abuse Elevation Control Mechanism: Sudo and Sudo Caching
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE file.path == "/etc/sudoers" 
   OR file.path LIKE "/etc/sudoers.d/*"
 | WHERE event.type IN ("change", "deletion", "creation")

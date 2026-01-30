@@ -4,7 +4,7 @@
 // fayl yuklab olinganini aniqlaydi. Bu usul antiviruslarni aylanib o'tish uchun ishlatiladi.
 // MITRE ATT&CK: T1105 - Ingress Tool Transfer
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE (process.name == "certutil.exe" AND process.command_line LIKE "*-urlcache*")
   OR (process.name == "bitsadmin.exe" AND process.command_line LIKE "*/transfer*")
   OR (process.name == "curl.exe" OR process.name == "wget.exe")

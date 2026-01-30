@@ -4,7 +4,7 @@
 // Bu odatda ma'lumotlarni yashirin olib chiqish yoki C2 (Command & Control) aloqasi uchun ishlatiladi.
 // MITRE ATT&CK: T1048.003 - Exfiltration Over Alternative Protocol: DNS
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*dns*" 
 | EVAL msg_len = LENGTH(message)
 | WHERE msg_len > 200

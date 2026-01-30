@@ -4,7 +4,7 @@
 // berayotganini aniqlaydi. Bu tajovuzkorlar tomonidan tizim loglarini "ko'r" qilib qo'yish urinishi bo'lishi mumkin.
 // MITRE ATT&CK: T1562.002 - Impair Defenses: Disable Windows Event Logging
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE winlog.channel == "System"
   AND (
     (event.code == "7036" AND message LIKE "*Event Log*stopped*")

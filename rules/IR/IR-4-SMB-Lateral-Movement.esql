@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar tarmoq bo'ylab harakatlanish (lateral movement) uchun foydalanadigan asosiy usullardir.
 // MITRE ATT&CK: T1021.002 - Remote Services: SMB/Windows Admin Shares
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4688"
   AND (
     process.name IN ("PsExec.exe", "PsExec64.exe") 

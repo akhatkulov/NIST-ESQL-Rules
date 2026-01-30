@@ -4,7 +4,7 @@
 // AD parollarini masofadan o'g'irlash urinishlarini aniqlaydi.
 // MITRE ATT&CK: T1003.006 - OS Credential Dumping: DCSync
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4662" 
   AND (
     winlog.event_data.TargetUserName LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes

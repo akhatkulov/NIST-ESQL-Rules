@@ -4,7 +4,7 @@
 // Bu administratorlar tomonidan ishlatilishi mumkin, lekin tajovuzkorlar uchun ham qulay "lateral movement" yo'lidir.
 // MITRE ATT&CK: T1021.006 - Remote Services: Windows Remote Management
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE process.name == "wsmprovhost.exe" 
   OR (event.code == "4624" AND message LIKE "*LogonType*3*" AND message LIKE "*Kerberos*" AND message LIKE "*WinRM*")
 | STATS 

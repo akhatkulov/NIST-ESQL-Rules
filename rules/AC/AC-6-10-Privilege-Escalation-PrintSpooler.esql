@@ -4,7 +4,7 @@
 // boshlaganini aniqlaydi. Bu odatda PrintNightmare kabi exploitlar qo'llanilganini anglatadi.
 // MITRE ATT&CK: T1068 - Exploitation for Privilege Escalation
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE process.parent.name == "spoolsv.exe" 
   AND NOT process.name IN ("conhost.exe", "WerFault.exe")
 | STATS 

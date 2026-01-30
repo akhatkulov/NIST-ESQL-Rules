@@ -4,7 +4,7 @@
 // noodatiy katta hajmdagi ma'lumot uzatilishini aniqlaydi.
 // MITRE ATT&CK: T1041 - Exfiltration Over C2 Channel
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE NOT (message LIKE "* 10.*" OR message LIKE "* 192.168.*" OR message LIKE "* 127.0.0.1*")
   AND source.ip IS NOT NULL
 | STATS 

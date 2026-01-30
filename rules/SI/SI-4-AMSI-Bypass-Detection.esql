@@ -4,7 +4,7 @@
 // Bu zararli skriptlarni antivirus filtrlarisiz ishga tushirish uchun ishlatiladi.
 // MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE (event.code == "4104" OR message LIKE "*PowerShell*")
   AND (
     message LIKE "*amsiInitFailed*"

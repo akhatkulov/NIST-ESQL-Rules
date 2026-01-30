@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar tizimga parolsiz kirish (backdoor) yaratish uchun foydalanadigan usuldir.
 // MITRE ATT&CK: T1098.004 - Account Manipulation: SSH Authorized Keys
 
-FROM updive-audit-*
+FROM auditbeat-*
 | WHERE file.path LIKE "*/.ssh/authorized_keys*"
 | WHERE event.type IN ("change", "creation", "deletion")
 | STATS 

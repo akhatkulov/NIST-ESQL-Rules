@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar boshqa foydalanuvchilar imtiyozlarini egallash (Persistence/Privilege Escalation) uchun foydalanadigan usuldir.
 // MITRE ATT&CK: T1134.005 - Access Token Manipulation: SID History Injection
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4738" // A user account was changed
   AND winlog.event_data.TargetUserName IS NOT NULL
   AND winlog.event_data.TargetUserName != "-"

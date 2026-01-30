@@ -4,7 +4,7 @@
 // Ichki tarmoqdan tashqaridagi IP manzillardan kelgan ulanishlar shubhali deb hisoblanadi.
 // MITRE ATT&CK: T1021.001 - Remote Services: Remote Desktop Protocol
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4624" 
   AND (message LIKE "*LogonType*10*" OR message LIKE "*LogonType: 10*")               // RDP orqali kirish turi
   AND NOT (

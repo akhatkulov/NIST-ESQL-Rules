@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar imtiyozli akkauntlar ustidan doimiy nazoratni saqlab qolish uchun ishlatadigan usuldir.
 // MITRE ATT&CK: T1098 - Account Manipulation
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "5136"
   AND winlog.event_data.TargetUserName LIKE "*CN=AdminSDHolder,CN=System,DC=*"
 | STATS 

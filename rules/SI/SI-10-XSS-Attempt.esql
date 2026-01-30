@@ -4,7 +4,7 @@
 // borligini aniqlaydi. Bu brauzerlar orqali foydalanuvchilar ma'lumotlarini o'g'irlash harakatidir.
 // MITRE ATT&CK: T1189 - Drive-By Compromise
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE message LIKE "*<script>*" 
   OR message LIKE "*javascript:*" 
   OR message LIKE "*alert(*" 

@@ -4,7 +4,7 @@
 // Bu usul zararli dasturlarni xavfsiz jarayonlar (masalan, svchost.exe) niqobi ostida ishga tushiradi.
 // MITRE ATT&CK: T1055.012 - Process Injection: Process Hollowing
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "1" // Process Creation
   AND process.executable LIKE "*Windows*System32*"
   AND NOT (process.parent.name LIKE "*explorer*" OR process.parent.name LIKE "*services*" OR process.parent.name LIKE "*svchost*")

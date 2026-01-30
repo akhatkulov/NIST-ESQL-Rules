@@ -4,7 +4,7 @@
 // Tajovuzkorlar tizimda barqaror qolish (persistence) uchun ko'pincha zararli servislar yaratishadi.
 // MITRE ATT&CK: T1543.003 - Create or Modify System Process: Windows Service
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "7045" // A new service was installed in the system
   OR (event.code == "4697" AND winlog.channel == "Security")
 | STATS 

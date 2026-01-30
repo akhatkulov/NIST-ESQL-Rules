@@ -4,7 +4,7 @@
 // to'g'ridan-to'g'ri ulanish urinishlarini aniqlaydi. 
 // MITRE ATT&CK: T1021 - Remote Services
 
-FROM updive-*
+FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
 | WHERE source.ip LIKE "172.16.*.*" // DMZ zonasi (misol uchun)
   AND message LIKE "* 10.*" // Ichki zona IP manzili message ichida
   AND NOT (message LIKE "*:80 *" OR message LIKE "*:443 *")

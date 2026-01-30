@@ -4,7 +4,7 @@
 // Tajovuzkorlar servis akkauntlari parollarini offlayn buzish uchun ushbu biletlarni o'g'irlashadi.
 // MITRE ATT&CK: T1558.003 - Steal or Forge Kerberos Tickets: Kerberoasting
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "4769" // A Kerberos service ticket was requested
   AND message LIKE "*0x40810000*" // RC4 encryption (weak)
   AND NOT message LIKE "*$*"

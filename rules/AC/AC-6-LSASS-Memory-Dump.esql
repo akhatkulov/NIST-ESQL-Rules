@@ -4,7 +4,7 @@
 // Bu ko'pincha Mimikatz yoki procdump yordamida parollarni o'g'irlash harakatidir.
 // MITRE ATT&CK: T1003.001 - OS Credential Dumping: LSASS Memory
 
-FROM updive-win-*
+FROM winlogbeat-*
 | WHERE event.code == "10" // Sysmon: ProcessAccess
   AND message LIKE "*lsass.exe*"
   AND NOT process.name IN ("msmpeng.exe", "svchost.exe", "searchindexer.exe")

@@ -4,7 +4,7 @@
 // Bu tajovuzkorlar log yozilishini to'xtatish orqali o'z izlarini yashirishga urinishini bildiradi.
 // MITRE ATT&CK: T1562.002 - Impair Defenses: Disable Windows Event Logging
 
-FROM updive-win-*, updive-audit-*
+FROM winlogbeat-*, auditbeat-*
 | WHERE (process.name == "auditpol.exe" AND (process.command_line LIKE "*/set*" OR process.command_line LIKE "*/remove*"))
   OR event.code == "4719" // System audit policy was changed
 | STATS 
