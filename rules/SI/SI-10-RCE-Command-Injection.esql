@@ -4,17 +4,15 @@
 // bajarishga urinishlarni aniqlaydi. Log4Shell (${jndi:}) kabi kritik hujumlarni qamrab oladi.
 // MITRE ATT&CK: T1190 - Exploit Public-Facing Application
 
-FROM updive-file-*
-| WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
-| WHERE url.query LIKE "*${jndi:*" 
-  OR url.query LIKE "*$({*" 
-  OR url.query LIKE "*curl *"
-  OR url.query LIKE "*bash *"
-  OR url.query LIKE "*powershell *"
-  OR url.query LIKE "*wget *"
-  OR url.query LIKE "*python *"
-  OR user_agent.original LIKE "*${jndi:*" // Log4Shell patterns in User-Agent
+FROM updive-*
+| WHERE message LIKE "*${jndi:*" 
+  OR message LIKE "*$({*" 
+  OR message LIKE "*curl *"
+  OR message LIKE "*bash *"
+  OR message LIKE "*powershell *"
+  OR message LIKE "*wget *"
+  OR message LIKE "*python *"
 | STATS 
     rce_attempt_count = COUNT(*) 
-  BY source.ip, url.path, url.query, user_agent.original, @timestamp
+  BY host.name, source.ip, @timestamp
 | SORT @timestamp DESC

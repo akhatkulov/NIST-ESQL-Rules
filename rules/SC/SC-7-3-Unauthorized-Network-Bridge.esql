@@ -4,12 +4,11 @@
 // Bu odatda VPN, SSH tunnel yoki boshqa yashirin aloqa kanallarini bildiradi.
 // MITRE ATT&CK: T1572 - Protocol Tunneling
 
-FROM updive-packet-*
-| WHERE destination.port == 443 
-  AND network.protocol != "https" 
-  AND network.protocol != "tls"
+FROM updive-*
+| WHERE message LIKE "*:443 *" 
+  AND NOT (message LIKE "*https*" OR message LIKE "*tls*")
 | STATS 
     traffic_count = COUNT(*) 
-  BY source.ip, destination.ip, network.protocol, host.name
+  BY host.name, source.ip, @timestamp
 | WHERE traffic_count > 10
 | SORT traffic_count DESC

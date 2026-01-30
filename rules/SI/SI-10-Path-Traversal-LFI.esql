@@ -4,7 +4,7 @@
 // ruxsatsiz kirish urinishlarini aniqlaydi. 
 // MITRE ATT&CK: T1083 - File and Directory Discovery
 
-FROM updive-file-*
+FROM updive-file-logs
 | WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
 | WHERE url.path LIKE "*../*" 
   OR url.query LIKE "*../*"

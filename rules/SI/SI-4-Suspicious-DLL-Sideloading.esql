@@ -6,14 +6,13 @@
 
 FROM updive-win-*
 | WHERE event.code == "7" // Sysmon: Image loaded
-  AND NOT file.code_signature.signed == true
   AND (
-    file.path LIKE "*C:\Users\*" 
-    OR file.path LIKE "*C:\ProgramData\*" 
-    OR file.path LIKE "*\Temp\*"
+    message LIKE "*Users*" 
+    OR message LIKE "*ProgramData*" 
+    OR message LIKE "*Temp*"
   )
-  AND process.executable LIKE "C:\Windows\*"
+  AND process.executable LIKE "*Windows*"
 | STATS 
     load_count = COUNT(*) 
-  BY host.name, user.name, process.name, file.name, file.path, @timestamp
+  BY host.name, user.name, process.name, @timestamp
 | SORT @timestamp DESC

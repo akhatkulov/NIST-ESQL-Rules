@@ -7,12 +7,12 @@
 FROM updive-win-*
 | WHERE event.code == "4662" 
   AND (
-    winlog.event_data.Properties LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes
-    OR winlog.event_data.Properties LIKE "*1131f6ab-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes-All
-    OR winlog.event_data.Properties LIKE "*89e95b03-2049-11d1-9970-00c04fb984f9*" // DS-Replication-Get-Changes-In-Filtered-Set
+    winlog.event_data.TargetUserName LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes
+    OR winlog.event_data.TargetUserName LIKE "*1131f6ab-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes-All
+    OR winlog.event_data.TargetUserName LIKE "*89e95b03-2049-11d1-9970-00c04fb984f9*" // DS-Replication-Get-Changes-In-Filtered-Set
   )
   AND NOT user.name LIKE "*$" // Domain Controller bo'lmagan shubhali akkauntlar
 | STATS 
     attack_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.ObjectName, source.ip, @timestamp
+  BY host.name, user.name, message, source.ip, @timestamp
 | SORT @timestamp DESC

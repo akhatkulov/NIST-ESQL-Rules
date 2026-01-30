@@ -6,15 +6,18 @@
 
 FROM updive-win-*
 | WHERE event.code IN ("4624", "4625")
-| EVAL auth_method = winlog.event_data.AuthenticationPackageName
+| EVAL 
+    is_fail = CASE(event.code == "4625", 1, 0),
+    is_success = CASE(event.code == "4624", 1, 0),
+    is_ntlm = CASE(winlog.event_data.AuthenticationPackageName == "NTLM", 1, 0)
 | STATS 
-    fail_count = COUNT_IF(event.code == "4625"), 
-    success_count = COUNT_IF(event.code == "4624"),
+    fail_count = SUM(is_fail), 
+    success_count = SUM(is_success),
     unique_users = COUNT_DISTINCT(user.name),
-    unique_types = COUNT_DISTINCT(winlog.event_data.LogonType),
-    ntlm_usage = COUNT_IF(auth_method == "NTLM"),
+    ntlm_usage = SUM(is_ntlm),
     latest_event = MAX(@timestamp)
   BY source.ip, host.name
 | WHERE (fail_count > 15 OR unique_users > 3) AND success_count > 0
-| EVAL risk_level = IF(ntlm_usage > 10, "CRITICAL (Potential NTLM Relay)", "HIGH")
+| EVAL risk_level = CASE(ntlm_usage > 10, "CRITICAL (NTLM Relay)", "HIGH")
 | SORT latest_event DESC
+| LIMIT 20

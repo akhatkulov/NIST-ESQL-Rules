@@ -15,5 +15,5 @@ FROM updive-win-*
   )
 | STATS 
     add_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.MemberName, winlog.event_data.TargetUserName, @timestamp
+  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
 | SORT @timestamp DESC

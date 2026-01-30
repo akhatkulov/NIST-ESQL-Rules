@@ -7,10 +7,10 @@
 FROM updive-win-*
 | WHERE winlog.channel == "System"
   AND (
-    (event.code == "20001" AND winlog.provider_name LIKE "*PnpMgr*") // Driver installation
-    OR (event.code == "64" AND winlog.provider_name LIKE "*NetworkProfile*") // New network connection
+    (event.code == "20001" AND message LIKE "*PnpMgr*") // Driver installation
+    OR (event.code == "64" AND message LIKE "*NetworkProfile*") // New network connection
   )
 | STATS 
-    device_details = MAX(winlog.event_data.param1) 
-  BY host.name, event.code, winlog.provider_name, @timestamp
+    event_count = COUNT(*) 
+  BY host.name, event.code, @timestamp
 | SORT @timestamp DESC

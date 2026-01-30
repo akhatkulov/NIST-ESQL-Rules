@@ -4,16 +4,15 @@
 // orqali veb-saytni skanerlash harakatlarini aniqlaydi. 
 // MITRE ATT&CK: T1595.002 - Active Scanning: Vulnerability Scanning
 
-FROM updive-file-*
-| WHERE event.dataset == "nginx.access" OR event.dataset == "iis.access"
-| WHERE user_agent.original LIKE "*sqlmap*" 
-  OR user_agent.original LIKE "*nikto*" 
-  OR user_agent.original LIKE "*dirbuster*" 
-  OR user_agent.original LIKE "*nmap*"
-  OR user_agent.original LIKE "*masscan*"
-  OR user_agent.original LIKE "*zgrab*"
+FROM updive-*
+| WHERE message LIKE "*sqlmap*" 
+  OR message LIKE "*nikto*" 
+  OR message LIKE "*dirbuster*" 
+  OR message LIKE "*nmap*"
+  OR message LIKE "*masscan*"
+  OR message LIKE "*zgrab*"
 | STATS 
     scan_count = COUNT(*) 
-  BY source.ip, user_agent.original, host.name
+  BY host.name, source.ip, @timestamp
 | WHERE scan_count > 5
 | SORT scan_count DESC

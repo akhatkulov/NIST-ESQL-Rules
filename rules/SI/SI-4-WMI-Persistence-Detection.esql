@@ -8,5 +8,5 @@ FROM updive-win-*
 | WHERE event.code IN ("19", "20", "21") // Sysmon WMI events
 | STATS 
     wmi_event_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.Operation, winlog.event_data.EventNamespace, winlog.event_data.Name, @timestamp
+  BY host.name, user.name, message, @timestamp
 | SORT @timestamp DESC

@@ -5,8 +5,8 @@
 // MITRE ATT&CK: T1565.001 - Data Manipulation: Stored Data Manipulation
 
 FROM updive-audit-*, updive-win-*
-| WHERE file.path LIKE "C:\\Windows\\System32\\*.exe" 
-  OR file.path LIKE "C:\\Windows\\System32\\*.dll"
+| WHERE file.path LIKE "C:\\\\Windows\\\\System32\\\\*.exe" 
+  OR file.path LIKE "C:\\\\Windows\\\\System32\\\\*.dll"
 | WHERE event.type IN ("change", "deletion", "creation")
   AND NOT process.name IN ("trustedinstaller.exe", "msiexec.exe", "TiWorker.exe")
 | STATS 

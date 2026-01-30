@@ -6,7 +6,7 @@
 
 FROM updive-win-*, updive-audit-*
 | WHERE (process.name == "msiexec.exe" AND process.command_line LIKE "*/i*")
-  OR (event.code == "11" AND winlog.channel == "Application" AND winlog.provider_name == "MsiInstaller")
+  OR (event.code == "11" AND winlog.channel == "Application" AND message LIKE "*MsiInstaller*")
 | STATS 
     install_command = MAX(process.command_line),
     event_count = COUNT(*)

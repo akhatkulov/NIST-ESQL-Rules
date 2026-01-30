@@ -7,10 +7,10 @@
 FROM updive-win-*
 | WHERE event.code == "4738" OR event.code == "4742" // User or Computer account changed
   AND (
-    winlog.event_data.msDS-AllowedToDelegateTo IS NOT NULL 
-    OR winlog.event_data.UserAccountControl LIKE "*TrustedForDelegation*"
+    message LIKE "*AllowedToDelegateTo*" 
+    OR winlog.event_data.TargetUserName LIKE "*TrustedForDelegation*"
   )
 | STATS 
     mod_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, winlog.event_data.msDS-AllowedToDelegateTo, @timestamp
+  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
 | SORT @timestamp DESC

@@ -4,9 +4,9 @@
 // Bu odatda tizimning buzib kirilganini, botnetga aylanganini yoki jiddiy nosozlikni (incident) bildiradi.
 // MITRE ATT&CK: T1491 - Endpoint Denial of Service (Indirect)
 
-FROM updive-*
+FROM updive-win-*,updive-audit-*
 | STATS 
     log_count = COUNT(*) 
   BY host.name
-| WHERE log_count > 10000 // Oddiy holatga nisbatan juda katta hajm (adjust based on baseline)
+| WHERE log_count > 10000 
 | SORT log_count DESC

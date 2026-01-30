@@ -8,6 +8,6 @@ FROM updive-win-*
 | WHERE event.code == "7045" // A new service was installed in the system
   OR (event.code == "4697" AND winlog.channel == "Security")
 | STATS 
-    service_details = MAX(winlog.event_data.ServiceFileName) 
-  BY host.name, user.name, winlog.event_data.ServiceName, winlog.event_data.ServiceType, @timestamp
+    service_info = MAX(message) 
+  BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

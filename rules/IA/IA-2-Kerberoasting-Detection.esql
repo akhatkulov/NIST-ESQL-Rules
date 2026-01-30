@@ -6,10 +6,10 @@
 
 FROM updive-win-*
 | WHERE event.code == "4769" // A Kerberos service ticket was requested
-  AND winlog.event_data.TicketOptions == "0x40810000" // RC4 encryption (weak)
-  AND NOT winlog.event_data.ServiceName LIKE "*$"
+  AND message LIKE "*0x40810000*" // RC4 encryption (weak)
+  AND NOT message LIKE "*$*"
 | STATS 
     ticket_count = COUNT(*) 
-  BY user.name, source.ip, winlog.event_data.ServiceName, @timestamp
+  BY user.name, source.ip, @timestamp
 | WHERE ticket_count > 10 // Qisqa vaqtda ko'p bilet so'ralishi
 | SORT @timestamp DESC

@@ -5,14 +5,14 @@
 // MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
 
 FROM updive-win-*
-| WHERE event.dataset == "windows.powershell_operative"
+| WHERE (event.code == "4104" OR message LIKE "*PowerShell*")
   AND (
-    powershell.file.script_block_text LIKE "*amsiInitFailed*"
-    OR powershell.file.script_block_text LIKE "*amsiContext*"
-    OR powershell.file.script_block_text LIKE "*[Ref].Assembly.GetType('System.Management.Automation.AmsiUtils')*"
-    OR powershell.file.script_block_text LIKE "*NonPublic,Static*"
+    message LIKE "*amsiInitFailed*"
+    OR message LIKE "*amsiContext*"
+    OR message LIKE "*[Ref].Assembly.GetType*AmsiUtils*"
+    OR message LIKE "*NonPublic,Static*"
   )
 | STATS 
     attempt_count = COUNT(*) 
-  BY host.name, user.name, powershell.file.script_block_text, @timestamp
+  BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

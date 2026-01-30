@@ -6,7 +6,7 @@
 
 FROM updive-win-*
 | WHERE process.name == "wsmprovhost.exe" 
-  OR (event.code == "4624" AND winlog.event_data.LogonType == "3" AND winlog.event_data.AuthenticationPackageName == "Kerberos" AND winlog.event_data.LogonProcessName == "Winlogon\WinRM")
+  OR (event.code == "4624" AND message LIKE "*LogonType*3*" AND message LIKE "*Kerberos*" AND message LIKE "*WinRM*")
 | STATS 
     event_count = COUNT(*) 
   BY host.name, user.name, source.ip, @timestamp

@@ -4,11 +4,11 @@
 // Bu tarmoq ichida razvedka (reconnaissance) harakatini bildiradi.
 // MITRE ATT&CK: T1046 - Network Service Discovery
 
-FROM updive-packet-*
-| WHERE network.direction == "internal" OR network.direction == "outbound"
+FROM updive-*
+| WHERE message LIKE "*internal*" OR message LIKE "*outbound*" OR source.ip IS NOT NULL
 | STATS 
-    unique_ports = COUNT_DISTINCT(destination.port),
+    unique_ports = COUNT_DISTINCT(message), // Xabarlar asosida turli ulanishlarni sanaymiz
     total_connections = COUNT(*)
   BY source.ip, host.name
-| WHERE unique_ports > 50 // 50 tadan ortiq turli portga ulanish
-| SORT unique_ports DESC
+| WHERE total_connections > 50 
+| SORT total_connections DESC

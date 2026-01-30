@@ -8,12 +8,13 @@ FROM updive-*
 | WHERE event.category == "authentication" 
   AND event.outcome == "success"
   AND (
-    // Okta, Azure AD yoki boshqa cloud provayderlar uchun MFA maydonlarini tekshirish
-    okta.debug_context.debug_data.mfa_type IS NULL 
-    OR azure.conditional_access.status == "notApplied"
+    // Cloud provayderlar uchun MFA holatini message scan orqali tekshirish
+    message LIKE "*mfa*notApplied*" 
+    OR message LIKE "*mfa*None*" 
+    OR message LIKE "*mfa*missing*"
   )
 | STATS 
     logon_count = COUNT(*), 
     last_logon = MAX(@timestamp) 
-  BY user.name, source.ip, event.provider, @timestamp
+  BY user.name, source.ip, @timestamp
 | SORT @timestamp DESC

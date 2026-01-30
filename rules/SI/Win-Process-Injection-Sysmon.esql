@@ -6,9 +6,9 @@
 
 FROM updive-win-*
 | WHERE event.code == "8" // Sysmon Event ID 8: CreateRemoteThread
-  AND NOT process.executable LIKE "C:\\Windows\\System32\\*"
-  AND NOT process.target.executable LIKE "C:\\Windows\\System32\\*"
+  AND NOT process.executable LIKE "*Windows*System32*"
+  AND NOT message LIKE "*Target*Windows*System32*"
 | STATS 
     injection_count = COUNT(*) 
-  BY host.name, user.name, process.name, process.target.name, @timestamp
+  BY host.name, user.name, process.name, @timestamp
 | SORT @timestamp DESC

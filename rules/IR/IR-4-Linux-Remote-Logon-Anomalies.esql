@@ -5,10 +5,9 @@
 // MITRE ATT&CK: T1021.004 - Remote Services: SSH
 
 FROM updive-audit-*
-| WHERE event.dataset == "linux.audit"
-  AND event.action == "logged-in"
-  AND network.protocol IN ("ssh", "telnet")
+| WHERE event.action == "logged-in"
+  AND (message LIKE "*ssh*" OR message LIKE "*telnet*")
 | STATS 
     logon_count = COUNT(*) 
-  BY host.name, user.name, source.ip, @timestamp
+  BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

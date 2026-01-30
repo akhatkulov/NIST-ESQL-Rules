@@ -7,11 +7,11 @@
 FROM updive-win-*
 | WHERE event.code == "13" // Sysmon Event ID 13: RegistryValueSet
   AND (
-    registry.path LIKE "*\\Microsoft\\Windows\\CurrentVersion\\Run*" 
-    OR registry.path LIKE "*\\Microsoft\\Windows\\CurrentVersion\\RunOnce*"
-    OR registry.path LIKE "*\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\Shell*"
+    message LIKE "*CurrentVersion*Run*" 
+    OR message LIKE "*CurrentVersion*RunOnce*"
+    OR message LIKE "*Winlogon*Shell*"
   )
 | STATS 
     mod_count = COUNT(*) 
-  BY host.name, user.name, registry.path, registry.value, @timestamp
+  BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

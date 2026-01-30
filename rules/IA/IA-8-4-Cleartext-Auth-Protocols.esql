@@ -4,10 +4,10 @@
 // kirish urunishlarini aniqlaydi. Bu parollarning o'g'irlanishiga sabab bo'ladi.
 // MITRE ATT&CK: T1040 - Network Sniffing
 
-FROM updive-packet-*
-| WHERE network.protocol IN ("telnet", "ftp") 
-  OR (destination.port == 80 AND network.protocol == "http")
+FROM updive-*
+| WHERE message LIKE "*telnet*" OR message LIKE "*ftp*" 
+  OR message LIKE "*:80 *"
 | STATS 
     usage_count = COUNT(*) 
-  BY source.ip, destination.ip, network.protocol, destination.port, @timestamp
+  BY source.ip, @timestamp
 | SORT @timestamp DESC

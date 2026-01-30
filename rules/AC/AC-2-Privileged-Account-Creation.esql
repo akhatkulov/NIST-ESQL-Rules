@@ -9,9 +9,9 @@ FROM updive-win-*
   AND (
     winlog.event_data.TargetUserName LIKE "*Admin*" 
     OR winlog.event_data.TargetUserName LIKE "*Root*"
-    OR winlog.event_data.MemberName LIKE "*CN=Domain Admins*"
+    OR winlog.event_data.TargetUserName LIKE "*CN=Domain Admins*"
   )
 | STATS 
     event_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, winlog.event_data.MemberName, @timestamp
+  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
 | SORT @timestamp DESC

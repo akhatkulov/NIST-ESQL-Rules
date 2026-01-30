@@ -6,10 +6,9 @@
 
 FROM updive-win-*
 | WHERE event.code == "1" // Process Creation
-  AND process.executable LIKE "C:\Windows\System32\*"
-  AND NOT process.parent.executable LIKE "C:\Windows\*"
-  AND NOT process.parent.executable LIKE "C:\Program Files\*"
+  AND process.executable LIKE "*Windows*System32*"
+  AND NOT (process.parent.name LIKE "*explorer*" OR process.parent.name LIKE "*services*" OR process.parent.name LIKE "*svchost*")
 | STATS 
-    count() 
+    event_count = COUNT(*) 
   BY host.name, user.name, process.name, process.parent.name, process.command_line, @timestamp
 | SORT @timestamp DESC

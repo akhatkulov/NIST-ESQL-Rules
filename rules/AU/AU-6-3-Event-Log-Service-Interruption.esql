@@ -7,11 +7,11 @@
 FROM updive-win-*
 | WHERE winlog.channel == "System"
   AND (
-    (event.code == "7036" AND winlog.event_data.param1 == "Event Log" AND winlog.event_data.param2 == "stopped")
+    (event.code == "7036" AND message LIKE "*Event Log*stopped*")
     OR (event.code == "1101" AND winlog.channel == "Security") // "Audit events have been dropped by the transport"
     OR (event.code == "6008") // Unexpected shutdown
   )
 | STATS 
     event_count = COUNT(*) 
-  BY host.name, event.code, winlog.event_data.param2, @timestamp
+  BY host.name, event.code, @timestamp
 | SORT @timestamp DESC

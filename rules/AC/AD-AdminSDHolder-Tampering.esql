@@ -6,8 +6,8 @@
 
 FROM updive-win-*
 | WHERE event.code == "5136"
-  AND winlog.event_data.ObjectDN LIKE "*CN=AdminSDHolder,CN=System,DC=*"
+  AND winlog.event_data.TargetUserName LIKE "*CN=AdminSDHolder,CN=System,DC=*"
 | STATS 
     tamper_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.ObjectDN, winlog.event_data.AttributeValue, @timestamp
+  BY host.name, user.name, winlog.event_data.TargetUserName, message, @timestamp
 | SORT @timestamp DESC

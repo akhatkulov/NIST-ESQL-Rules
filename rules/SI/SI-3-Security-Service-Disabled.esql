@@ -7,11 +7,13 @@
 FROM updive-win-*
 | WHERE event.code == "7040" 
   AND (
-    service.name LIKE "*WinDefend*" 
-    OR service.name LIKE "*Elastic*" 
-    OR service.name LIKE "*Sysmon*"
-    OR service.name LIKE "*MpsSvc*" // Windows Firewall
+    message LIKE "*WinDefend*" 
+    OR message LIKE "*Elastic*" 
+    OR message LIKE "*Sysmon*"
+    OR message LIKE "*MpsSvc*" // Windows Firewall
   )
-  AND (winlog.event_data.Status == "disabled" OR winlog.event_data.Status == "stopped")
-| STATS count() BY host.name, user.name, service.name, winlog.event_data.Status, @timestamp
+  AND (message LIKE "*disabled*" OR message LIKE "*stopped*")
+| STATS 
+    event_count = COUNT(*)
+  BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

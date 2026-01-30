@@ -4,11 +4,11 @@
 // to'g'ridan-to'g'ri ulanish urinishlarini aniqlaydi. 
 // MITRE ATT&CK: T1021 - Remote Services
 
-FROM updive-packet-*
+FROM updive-*
 | WHERE source.ip LIKE "172.16.*.*" // DMZ zonasi (misol uchun)
-  AND destination.ip LIKE "10.*.*.*" // Ichki zona
-  AND NOT destination.port IN (80, 443) // Faqat ruxsat berilgan portlardan tashqari
+  AND message LIKE "* 10.*" // Ichki zona IP manzili message ichida
+  AND NOT (message LIKE "*:80 *" OR message LIKE "*:443 *")
 | STATS 
     violation_count = COUNT(*) 
-  BY source.ip, destination.ip, destination.port, network.protocol, @timestamp
+  BY host.name, source.ip, @timestamp
 | SORT @timestamp DESC

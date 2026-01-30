@@ -6,7 +6,7 @@
 
 FROM updive-win-*
 | WHERE event.code == "4624" 
-  AND winlog.event_data.LogonType == "10"               // RDP orqali kirish turi
+  AND (message LIKE "*LogonType*10*" OR message LIKE "*LogonType: 10*")               // RDP orqali kirish turi
   AND NOT (
     source.ip LIKE "10.*.*.*" 
     OR source.ip LIKE "192.168.*.*" 
