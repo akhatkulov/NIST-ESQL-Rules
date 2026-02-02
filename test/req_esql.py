@@ -15,7 +15,7 @@ es = Elasticsearch(
     verify_certs=True,
 )
 
-RULES_DIR = r"..\rules"
+RULES_DIR = r"/home/me262/Desktop/Projects/NIST-ESQL-Rules/rules"
 RESULTS_FILE = "rule_results.json"
 ERRORS_FILE = "errors.json"
 

@@ -12,5 +12,5 @@ FROM winlogbeat-*
   )
 | STATS 
     event_count = COUNT(*) 
-  BY host.name, event.code, @timestamp
+  BY host.name, user.name, event.code, @timestamp
 | SORT @timestamp DESC

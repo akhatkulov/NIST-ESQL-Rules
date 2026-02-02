@@ -7,9 +7,9 @@
 FROM winlogbeat-*
 | WHERE event.code == "4662" 
   AND (
-    winlog.event_data.TargetUserName LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes
-    OR winlog.event_data.TargetUserName LIKE "*1131f6ab-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes-All
-    OR winlog.event_data.TargetUserName LIKE "*89e95b03-2049-11d1-9970-00c04fb984f9*" // DS-Replication-Get-Changes-In-Filtered-Set
+    user.target.name LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes
+    OR user.target.name LIKE "*1131f6ab-9c07-11d1-f79f-00c04fc2dcd2*" // DS-Replication-Get-Changes-All
+    OR user.target.name LIKE "*89e95b03-2049-11d1-9970-00c04fb984f9*" // DS-Replication-Get-Changes-In-Filtered-Set
   )
   AND NOT user.name LIKE "*$" // Domain Controller bo'lmagan shubhali akkauntlar
 | STATS 

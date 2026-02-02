@@ -5,10 +5,10 @@
 // MITRE ATT&CK: T1041 - Exfiltration Over C2 Channel
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE NOT (message LIKE "* 10.*" OR message LIKE "* 192.168.*" OR message LIKE "* 127.0.0.1*")
+| WHERE NOT (destination.ip LIKE "10.*" OR destination.ip LIKE "192.168.*" OR destination.ip LIKE "127.0.0.1" OR destination.ip == "::1")
   AND source.ip IS NOT NULL
 | STATS 
     event_count = COUNT(*)
-  BY source.ip, host.name
-| WHERE event_count > 1000 // Ko'p sonli ulanishlarni katta hajm belgisi sifatida olamiz
+  BY source.ip, destination.ip, host.name
+| WHERE event_count > 1000 
 | SORT event_count DESC

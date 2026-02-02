@@ -5,9 +5,9 @@
 // MITRE ATT&CK: T1046 - Network Service Discovery
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*internal*" OR message LIKE "*outbound*" OR source.ip IS NOT NULL
+| WHERE destination.port IS NOT NULL
 | STATS 
-    unique_ports = COUNT_DISTINCT(message), // Xabarlar asosida turli ulanishlarni sanaymiz
+    unique_ports = COUNT_DISTINCT(destination.port),
     total_connections = COUNT(*)
   BY source.ip, host.name
 | WHERE total_connections > 50 

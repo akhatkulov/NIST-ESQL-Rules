@@ -6,7 +6,7 @@
 
 FROM winlogbeat-*
 | WHERE process.name == "wsmprovhost.exe" 
-  OR (event.code == "4624" AND message LIKE "*LogonType*3*" AND message LIKE "*Kerberos*" AND message LIKE "*WinRM*")
+  OR (event.code == "4624" AND winlog.logon.type == "3" AND winlog.logon.authentication_package == "Kerberos")
 | STATS 
     event_count = COUNT(*) 
   BY host.name, user.name, source.ip, @timestamp

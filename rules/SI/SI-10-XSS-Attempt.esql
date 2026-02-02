@@ -5,12 +5,12 @@
 // MITRE ATT&CK: T1189 - Drive-By Compromise
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*<script>*" 
-  OR message LIKE "*javascript:*" 
-  OR message LIKE "*alert(*" 
-  OR message LIKE "*onerror=*"
-  OR message LIKE "*onload=*"
-  OR message LIKE "*%3Cscript%3E*"
+| WHERE url.query LIKE "*<script>*" 
+  OR url.query LIKE "*javascript:*" 
+  OR url.query LIKE "*alert(*" 
+  OR url.query LIKE "*onerror=*"
+  OR url.query LIKE "*%3Cscript%3E*"
+  OR message LIKE "*<script>*"
 | STATS 
     attack_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

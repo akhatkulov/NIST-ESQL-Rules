@@ -5,12 +5,13 @@
 // MITRE ATT&CK: T1595.002 - Active Scanning: Vulnerability Scanning
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*sqlmap*" 
-  OR message LIKE "*nikto*" 
-  OR message LIKE "*dirbuster*" 
-  OR message LIKE "*nmap*"
-  OR message LIKE "*masscan*"
-  OR message LIKE "*zgrab*"
+| WHERE user_agent.original LIKE "*sqlmap*" 
+  OR user_agent.original LIKE "*nikto*" 
+  OR user_agent.original LIKE "*dirbuster*" 
+  OR user_agent.original LIKE "*nmap*"
+  OR user_agent.original LIKE "*masscan*"
+  OR url.path LIKE "*shell*"
+  OR message LIKE "*sqlmap*"
 | STATS 
     scan_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

@@ -7,11 +7,11 @@
 FROM winlogbeat-*
 | WHERE event.code IN ("4728", "4732", "4756") // Guruhga foydalanuvchi qo'shish kodlari
   AND (
-    winlog.event_data.TargetUserName LIKE "*Admin*" 
-    OR winlog.event_data.TargetUserName LIKE "*Root*"
-    OR winlog.event_data.TargetUserName LIKE "*CN=Domain Admins*"
+    group.name LIKE "*Admin*" 
+    OR group.name LIKE "*Root*"
+    OR group.name LIKE "*CN=Domain Admins*"
   )
 | STATS 
     event_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
+  BY host.name, user.name, group.name, @timestamp
 | SORT @timestamp DESC

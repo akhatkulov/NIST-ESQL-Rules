@@ -8,9 +8,9 @@ FROM winlogbeat-*
 | WHERE event.code == "4738" OR event.code == "4742" // User or Computer account changed
   AND (
     message LIKE "*AllowedToDelegateTo*" 
-    OR winlog.event_data.TargetUserName LIKE "*TrustedForDelegation*"
+    OR user.target.name LIKE "*TrustedForDelegation*"
   )
 | STATS 
     mod_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
+  BY host.name, user.name, user.target.name, @timestamp
 | SORT @timestamp DESC

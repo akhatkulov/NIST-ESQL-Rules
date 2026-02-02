@@ -9,5 +9,5 @@ FROM winlogbeat-*, auditbeat-*
   OR event.code == "4719" // System audit policy was changed
 | STATS 
     change_count = COUNT(*) 
-  BY host.name, user.name, process.command_line, @timestamp
+  BY host.name, user.name, process.name, process.command_line, @timestamp
 | SORT @timestamp DESC

@@ -6,9 +6,9 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "4738" // A user account was changed
-  AND winlog.event_data.TargetUserName IS NOT NULL
-  AND winlog.event_data.TargetUserName != "-"
+  AND user.target.name IS NOT NULL
+  AND user.target.name != "-"
 | STATS 
     count() 
-  BY host.name, user.name, winlog.event_data.TargetUserName, @timestamp
+  BY host.name, user.name, user.target.name, @timestamp
 | SORT @timestamp DESC

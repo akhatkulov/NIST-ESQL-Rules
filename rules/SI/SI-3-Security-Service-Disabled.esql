@@ -6,14 +6,9 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "7040" 
-  AND (
-    message LIKE "*WinDefend*" 
-    OR message LIKE "*Elastic*" 
-    OR message LIKE "*Sysmon*"
-    OR message LIKE "*MpsSvc*" // Windows Firewall
-  )
-  AND (message LIKE "*disabled*" OR message LIKE "*stopped*")
+  AND winlog.event_data.Param1 IN ("WinDefend", "Elastic Agent", "Sysmon", "MpsSvc")
+| EVAL service_name = winlog.event_data.Param1 
 | STATS 
     event_count = COUNT(*)
-  BY host.name, user.name, @timestamp
+  BY host.name, user.name, service_name, @timestamp
 | SORT @timestamp DESC

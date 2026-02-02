@@ -7,11 +7,12 @@
 FROM winlogbeat-*
 | WHERE event.code == "13" // Sysmon Event ID 13: RegistryValueSet
   AND (
-    message LIKE "*CurrentVersion*Run*" 
-    OR message LIKE "*CurrentVersion*RunOnce*"
-    OR message LIKE "*Winlogon*Shell*"
+    registry.path LIKE "*CurrentVersion*Run*" 
+    OR registry.path LIKE "*CurrentVersion*RunOnce*"
+    OR registry.path LIKE "*Winlogon*Shell*"
   )
+| EVAL reg_path = registry.path 
 | STATS 
     mod_count = COUNT(*) 
-  BY host.name, user.name, @timestamp
+  BY host.name, user.name, reg_path, @timestamp
 | SORT @timestamp DESC

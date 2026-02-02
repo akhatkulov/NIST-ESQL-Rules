@@ -5,12 +5,12 @@
 // MITRE ATT&CK: T1048.003 - Exfiltration Over Alternative Protocol: DNS
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*dns*" 
-| EVAL msg_len = LENGTH(message)
-| WHERE msg_len > 200
+| WHERE dns.question.name IS NOT NULL
+| EVAL domain_len = LENGTH(dns.question.name)
+| WHERE domain_len > 100
 | STATS 
-    avg_len = AVG(msg_len), 
-    long_msg_count = COUNT(*)
+    avg_len = AVG(domain_len), 
+    long_query_count = COUNT(*)
   BY host.name, source.ip, @timestamp
-| WHERE long_msg_count > 10
-| SORT long_msg_count DESC
+| WHERE long_query_count > 10
+| SORT long_query_count DESC

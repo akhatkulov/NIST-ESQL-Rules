@@ -5,12 +5,12 @@
 // MITRE ATT&CK: T1562.001 - Impair Defenses: Disable or Modify Tools
 
 FROM winlogbeat-*
-| WHERE (event.code == "4104" OR message LIKE "*PowerShell*")
+| WHERE event.code == "4104"
   AND (
-    message LIKE "*amsiInitFailed*"
-    OR message LIKE "*amsiContext*"
-    OR message LIKE "*[Ref].Assembly.GetType*AmsiUtils*"
-    OR message LIKE "*NonPublic,Static*"
+    powershell.file.script_block_text LIKE "*amsiInitFailed*"
+    OR powershell.file.script_block_text LIKE "*amsiContext*"
+    OR powershell.file.script_block_text LIKE "*[Ref].Assembly.GetType*AmsiUtils*"
+    OR powershell.file.script_block_text LIKE "*NonPublic,Static*"
   )
 | STATS 
     attempt_count = COUNT(*) 

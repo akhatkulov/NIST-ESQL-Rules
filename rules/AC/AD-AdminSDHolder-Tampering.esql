@@ -6,8 +6,8 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "5136"
-  AND winlog.event_data.TargetUserName LIKE "*CN=AdminSDHolder,CN=System,DC=*"
+  AND user.target.name LIKE "*CN=AdminSDHolder,CN=System,DC=*"
 | STATS 
     tamper_count = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, message, @timestamp
+  BY host.name, user.name, user.target.name, message, @timestamp
 | SORT @timestamp DESC

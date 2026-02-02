@@ -5,9 +5,9 @@
 // MITRE ATT&CK: T1021 - Remote Services
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE source.ip LIKE "172.16.*.*" // DMZ zonasi (misol uchun)
-  AND message LIKE "* 10.*" // Ichki zona IP manzili message ichida
-  AND NOT (message LIKE "*:80 *" OR message LIKE "*:443 *")
+| WHERE source.ip LIKE "172.16.*.*" // DMZ zonasi
+  AND destination.ip LIKE "10.*" // Ichki zona
+  AND NOT destination.port IN (80, 443)
 | STATS 
     violation_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

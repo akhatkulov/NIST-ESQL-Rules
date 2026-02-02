@@ -1,0 +1,22 @@
+{
+    "AU/AU-6-3-Event-Log-Service-Interruption.esql": {
+        "execution_time": "2026-01-31T11:03:10.999641",
+        "count": 0,
+        "data": []
+    },
+    "CM/CM-8-New-Hardware-Component-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:11.232363",
+        "count": 0,
+        "data": []
+    },
+    "IR/IR-4-Host-Activity-Spike-Anomaly.esql": {
+        "execution_time": "2026-01-31T11:03:13.629285",
+        "count": 1,
+        "data": [
+            {
+                "log_count": 56777,
+                "host.name": "siem-srv"
+            }
+        ]
+    }
+}

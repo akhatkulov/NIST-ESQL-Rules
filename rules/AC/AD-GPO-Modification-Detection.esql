@@ -7,10 +7,10 @@
 FROM winlogbeat-*
 | WHERE event.code IN ("5136", "5137") // Directory Service object was modified/created
   AND (
-    winlog.event_data.TargetUserName LIKE "*groupPolicyContainer*"
-    OR winlog.event_data.TargetUserName LIKE "*CN=Policies,CN=System*"
+    user.target.name LIKE "*groupPolicyContainer*"
+    OR user.target.name LIKE "*CN=Policies,CN=System*"
   )
 | STATS 
     gpo_mods = COUNT(*) 
-  BY host.name, user.name, winlog.event_data.TargetUserName, message, @timestamp
+  BY host.name, user.name, user.target.name, message, @timestamp
 | SORT @timestamp DESC

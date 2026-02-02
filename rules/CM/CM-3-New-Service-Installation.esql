@@ -8,6 +8,6 @@ FROM winlogbeat-*
 | WHERE event.code == "7045" // A new service was installed in the system
   OR (event.code == "4697" AND winlog.channel == "Security")
 | STATS 
-    service_info = MAX(message) 
+    service_name = MAX(winlog.event_data.ServiceName) 
   BY host.name, user.name, @timestamp
 | SORT @timestamp DESC

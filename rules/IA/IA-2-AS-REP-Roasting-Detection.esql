@@ -6,8 +6,8 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "4768" // A Kerberos authentication ticket (TGT) was requested
-  AND message LIKE "*PreAuthType*0*" // Pre-authentication not required
-  AND message LIKE "*Status*0x0*"   // Successful request
+  AND winlog.event_data.PreAuthType == "0" // Pre-authentication not required
+  AND winlog.event_data.Status == "0x0"   // Successful request
   AND NOT user.name LIKE "*$"             // Kompyuter akkaunti emas
 | STATS 
     attempt_count = COUNT(*) 

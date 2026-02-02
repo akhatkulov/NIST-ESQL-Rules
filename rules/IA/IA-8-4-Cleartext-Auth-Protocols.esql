@@ -5,8 +5,8 @@
 // MITRE ATT&CK: T1040 - Network Sniffing
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*telnet*" OR message LIKE "*ftp*" 
-  OR message LIKE "*:80 *"
+| WHERE network.protocol IN ("telnet", "ftp", "http") 
+  OR destination.port IN (21, 23, 80)
 | STATS 
     usage_count = COUNT(*) 
   BY source.ip, @timestamp

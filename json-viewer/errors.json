@@ -1,0 +1,250 @@
+{
+    "AC/AC-2-Privileged-Account-Creation.esql": {
+        "execution_time": "2026-01-31T11:03:10.440752",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 16:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AC-2-j-Brute-Force-Success.esql": {
+        "execution_time": "2026-01-31T11:03:10.483524",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 19:6: Unknown column [source.ip]\\nline 16:35: Unknown column [user.name]')"
+    },
+    "AC/AC-6-10-Privilege-Escalation-PrintSpooler.esql": {
+        "execution_time": "2026-01-31T11:03:10.534419",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:9: Unknown column [process.parent.name]\\nline 9:11: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "AC/AC-6-LSASS-Memory-Dump.esql": {
+        "execution_time": "2026-01-31T11:03:10.558416",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 10:11: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "AC/AC-Sensitive-Group-Monitoring.esql": {
+        "execution_time": "2026-01-31T11:03:10.602936",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 18:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AD-AdminSDHolder-Tampering.esql": {
+        "execution_time": "2026-01-31T11:03:10.623042",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AD-DCSync-Attack-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:10.638926",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 14:11: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AD-GPO-Modification-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:10.654292",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 15:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AD-Kerberos-Delegation-Change.esql": {
+        "execution_time": "2026-01-31T11:03:10.671732",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 15:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AC/AD-SID-History-Modification.esql": {
+        "execution_time": "2026-01-31T11:03:10.697209",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 13:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AU/AU-10-Audit-Policy-Change.esql": {
+        "execution_time": "2026-01-31T11:03:10.734543",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:10: Unknown column [process.name], did you mean [host.name]?\\nline 8:46: Unknown column [process.command_line]')"
+    },
+    "AU/AU-12-Unauthorized-Audit-Access.esql": {
+        "execution_time": "2026-01-31T11:03:10.770309",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 9:7: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "AU/AU-6-1-Audit-Log-Cleared.esql": {
+        "execution_time": "2026-01-31T11:03:10.793804",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:46: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "AU/AU-9-2-Linux-Audit-Config-Tampering.esql": {
+        "execution_time": "2026-01-31T11:03:11.026203",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 10:11: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "CM/CM-11-User-Installed-Software.esql": {
+        "execution_time": "2026-01-31T11:03:11.041848",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:10: Unknown column [process.name], did you mean [host.name]?\\nline 8:44: Unknown column [process.command_line]')"
+    },
+    "CM/CM-3-New-Service-Installation.esql": {
+        "execution_time": "2026-01-31T11:03:11.064968",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "CM/CM-3-f-Unauthorized-Port-Binding.esql": {
+        "execution_time": "2026-01-31T11:03:11.082371",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 10:11: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "CM/CM-5-Unauthorized-Admin-Tool-Usage.esql": {
+        "execution_time": "2026-01-31T11:03:11.105553",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:9: Unknown column [process.name], did you mean [host.name]?\\nline 10:5: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "IA/IA-2-1-MFA-Bypass.esql": {
+        "execution_time": "2026-01-31T11:03:11.256942",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 19:6: Unknown column [user.name]\\nline 19:17: Unknown column [source.ip]')"
+    },
+    "IA/IA-2-AS-REP-Roasting-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:11.288290",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:11: Unknown column [user.name]')"
+    },
+    "IA/IA-2-Default-Account-Usage.esql": {
+        "execution_time": "2026-01-31T11:03:11.318776",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 9:8: Unknown column [user.name], did you mean [host.name]?\\nline 10:11: Unknown column [source.ip]')"
+    },
+    "IA/IA-2-Kerberoasting-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:11.343600",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 13:6: Unknown column [user.name]\\nline 13:17: Unknown column [source.ip]')"
+    },
+    "IA/IA-2-Service-Account-Interactive-Logon.esql": {
+        "execution_time": "2026-01-31T11:03:11.359201",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:5: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "IA/IA-5-1-Stolen-Credential-Usage.esql": {
+        "execution_time": "2026-01-31T11:03:11.373774",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 13:6: Unknown column [user.name]')"
+    },
+    "IA/IA-5-Password-Policy-Tampering.esql": {
+        "execution_time": "2026-01-31T11:03:11.393424",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 9:11: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "IA/IA-8-4-Cleartext-Auth-Protocols.esql": {
+        "execution_time": "2026-01-31T11:03:11.410096",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:6: Unknown column [source.ip]')"
+    },
+    "IR/IR-4-Linux-Remote-Logon-Anomalies.esql": {
+        "execution_time": "2026-01-31T11:03:13.673338",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 9:8: Unknown column [message]')"
+    },
+    "IR/IR-4-RDP-Lateral-Movement.esql": {
+        "execution_time": "2026-01-31T11:03:13.698904",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:5: Unknown column [source.ip]')"
+    },
+    "IR/IR-4-Remote-Execution-WinRM.esql": {
+        "execution_time": "2026-01-31T11:03:13.719734",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 8:9: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "IR/IR-4-SMB-Lateral-Movement.esql": {
+        "execution_time": "2026-01-31T11:03:13.731316",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 10:5: Unknown column [process.name], did you mean [host.name]?\\nline 11:9: Unknown column [process.parent.name]')"
+    },
+    "SC/SC-5-DNS-Query-Flood.esql": {
+        "execution_time": "2026-01-31T11:03:13.750155",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 7:1: Unknown index [packetbeat-*]')"
+    },
+    "SC/SC-7-3-Unauthorized-Network-Bridge.esql": {
+        "execution_time": "2026-01-31T11:03:13.778033",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:17: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-Cryptomining-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:13.796417",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 14:17: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-DMZ-to-Internal-Zone-Violation.esql": {
+        "execution_time": "2026-01-31T11:03:13.815397",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 8:9: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-Internal-Port-Scanning.esql": {
+        "execution_time": "2026-01-31T11:03:13.830870",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 8:67: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-Large-Data-Exfiltration.esql": {
+        "execution_time": "2026-01-31T11:03:13.841405",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 9:7: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-Non-Standard-Protocol-Usage.esql": {
+        "execution_time": "2026-01-31T11:03:13.852001",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 13:17: Unknown column [source.ip]')"
+    },
+    "SC/SC-7-Web-Scanner-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:13.861081",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 16:17: Unknown column [source.ip]')"
+    },
+    "SC/SC-8-1-DNS-Tunneling.esql": {
+        "execution_time": "2026-01-31T11:03:13.888160",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 14:17: Unknown column [source.ip]')"
+    },
+    "SC/SC-8-Weak-TLS-Version-Usage.esql": {
+        "execution_time": "2026-01-31T11:03:13.901016",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 12:17: Unknown column [source.ip]')"
+    },
+    "SI/Linux-GTFOBins-Abuse.esql": {
+        "execution_time": "2026-01-31T11:03:13.917011",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:10: Unknown column [process.name], did you mean [host.name]?\\nline 8:37: Unknown column [process.command_line]')"
+    },
+    "SI/Linux-Kernel-Module-Load.esql": {
+        "execution_time": "2026-01-31T11:03:13.928214",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:9: Unknown column [process.name], did you mean [host.name]?\\nline 9:38: Unknown column [process.command_line]')"
+    },
+    "SI/Linux-SSH-Key-Modification.esql": {
+        "execution_time": "2026-01-31T11:03:13.944245",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 12:17: Unknown column [user.name], did you mean [host.name]?\\nline 12:39: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "SI/SI-10-Path-Traversal-LFI.esql": {
+        "execution_time": "2026-01-31T11:03:13.957945",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 8:9: Unknown column [event.dataset]')"
+    },
+    "SI/SI-10-RCE-Command-Injection.esql": {
+        "execution_time": "2026-01-31T11:03:13.966429",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 17:17: Unknown column [source.ip]')"
+    },
+    "SI/SI-10-SQL-Injection-Attempt.esql": {
+        "execution_time": "2026-01-31T11:03:13.977181",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 20:17: Unknown column [source.ip]')"
+    },
+    "SI/SI-10-XSS-Attempt.esql": {
+        "execution_time": "2026-01-31T11:03:13.986344",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 16:17: Unknown column [source.ip]')"
+    },
+    "SI/SI-3-Security-Service-Disabled.esql": {
+        "execution_time": "2026-01-31T11:03:14.001156",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 18:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-12-Suspicious-PS-Reflection.esql": {
+        "execution_time": "2026-01-31T11:03:14.009795",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 16:6: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-AMSI-Bypass-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:14.020389",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 17:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-Linux-Sudoers-Manipulation.esql": {
+        "execution_time": "2026-01-31T11:03:14.033248",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:11: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-Office-Malware-Execution.esql": {
+        "execution_time": "2026-01-31T11:03:14.047307",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:9: Unknown column [process.parent.name]\\nline 9:7: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-Persistence-Scheduled-Task.esql": {
+        "execution_time": "2026-01-31T11:03:14.055517",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:10: Unknown column [process.name], did you mean [host.name]?\\nline 8:45: Unknown column [process.command_line]')"
+    },
+    "SI/SI-4-Process-Hollowing-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:14.067754",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 9:7: Unknown column [process.executable]\\nline 10:12: Unknown column [process.parent.name]')"
+    },
+    "SI/SI-4-Ransomware-Activity.esql": {
+        "execution_time": "2026-01-31T11:03:14.076418",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 11:17: Unknown column [user.name], did you mean [host.name]?\\nline 11:28: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-Suspicious-DLL-Sideloading.esql": {
+        "execution_time": "2026-01-31T11:03:14.084940",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 14:7: Unknown column [process.executable]')"
+    },
+    "SI/SI-4-Suspicious-LOLBins.esql": {
+        "execution_time": "2026-01-31T11:03:14.094477",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:10: Unknown column [process.name], did you mean [host.name]?\\nline 8:45: Unknown column [process.command_line]')"
+    },
+    "SI/SI-4-WMI-Persistence-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:14.104375",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:17: Unknown column [user.name], did you mean [host.name]?')"
+    },
+    "SI/SI-4-Web-Shell-Detection.esql": {
+        "execution_time": "2026-01-31T11:03:14.113241",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 2 problems\\nline 8:9: Unknown column [process.parent.name]\\nline 9:7: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "SI/SI-7-System-Binary-Change.esql": {
+        "execution_time": "2026-01-31T11:03:14.123367",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 11:11: Unknown column [process.name], did you mean [host.name]?')"
+    },
+    "SI/Win-Process-Injection-Sysmon.esql": {
+        "execution_time": "2026-01-31T11:03:14.132653",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 9:11: Unknown column [process.executable]')"
+    },
+    "SI/Win-Registry-Persistence-Change.esql": {
+        "execution_time": "2026-01-31T11:03:14.141331",
+        "error": "BadRequestError(400, 'verification_exception', 'Found 1 problem\\nline 16:17: Unknown column [user.name], did you mean [host.name]?')"
+    }
+}

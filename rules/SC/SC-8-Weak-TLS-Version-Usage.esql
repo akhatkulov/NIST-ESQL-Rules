@@ -5,9 +5,8 @@
 // MITRE ATT&CK: T1557 - Adversary-in-the-Middle
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*tls*"
-  AND (message LIKE "*SSLv3*" OR message LIKE "*TLS 1.0*" OR message LIKE "*TLS 1.1*")
+| WHERE tls.version IN ("1.0", "1.1") OR tls.version_protocol == "sslv3"
 | STATS 
     usage_count = COUNT(*) 
-  BY host.name, source.ip, @timestamp
+  BY host.name, source.ip, tls.version, @timestamp
 | SORT @timestamp DESC

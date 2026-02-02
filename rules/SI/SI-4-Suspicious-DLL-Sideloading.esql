@@ -7,12 +7,13 @@
 FROM winlogbeat-*
 | WHERE event.code == "7" // Sysmon: Image loaded
   AND (
-    message LIKE "*Users*" 
-    OR message LIKE "*ProgramData*" 
-    OR message LIKE "*Temp*"
+    file.path LIKE "*Users*" 
+    OR file.path LIKE "*ProgramData*" 
+    OR file.path LIKE "*Temp*"
   )
   AND process.executable LIKE "*Windows*"
+| EVAL dll_path = file.path 
 | STATS 
     load_count = COUNT(*) 
-  BY host.name, user.name, process.name, @timestamp
+  BY host.name, user.name, process.name, dll_path, @timestamp
 | SORT @timestamp DESC

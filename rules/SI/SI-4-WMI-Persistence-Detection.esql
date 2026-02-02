@@ -6,7 +6,8 @@
 
 FROM winlogbeat-*
 | WHERE event.code IN ("19", "20", "21") // Sysmon WMI events
+| EVAL wmi_operation = winlog.event_data.Operation, wmi_name = winlog.event_data.EventNamespace
 | STATS 
     wmi_event_count = COUNT(*) 
-  BY host.name, user.name, message, @timestamp
+  BY host.name, user.name, wmi_operation, wmi_name, @timestamp
 | SORT @timestamp DESC

@@ -9,6 +9,7 @@ FROM winlogbeat-*, auditbeat-*
   OR (event.code == "11" AND winlog.channel == "Application" AND message LIKE "*MsiInstaller*")
 | STATS 
     install_command = MAX(process.command_line),
+    package_name = MAX(winlog.event_data.PackageName),
     event_count = COUNT(*)
   BY host.name, user.name, process.name, @timestamp
 | SORT @timestamp DESC

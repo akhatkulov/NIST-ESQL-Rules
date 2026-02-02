@@ -6,7 +6,7 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "10" // Sysmon: ProcessAccess
-  AND message LIKE "*lsass.exe*"
+  AND process.target.name == "lsass.exe"
   AND NOT process.name IN ("msmpeng.exe", "svchost.exe", "searchindexer.exe")
 | STATS 
     access_count = COUNT(*) 

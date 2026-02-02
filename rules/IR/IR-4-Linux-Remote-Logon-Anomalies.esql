@@ -6,7 +6,7 @@
 
 FROM auditbeat-*
 | WHERE event.action == "logged-in"
-  AND (message LIKE "*ssh*" OR message LIKE "*telnet*")
+  AND (network.protocol IN ("ssh", "telnet") OR process.name IN ("sshd", "in.telnetd"))
 | STATS 
     logon_count = COUNT(*) 
   BY host.name, user.name, @timestamp

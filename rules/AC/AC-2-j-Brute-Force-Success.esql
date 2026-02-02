@@ -9,7 +9,7 @@ FROM winlogbeat-*
 | EVAL 
     is_fail = CASE(event.code == "4625", 1, 0),
     is_success = CASE(event.code == "4624", 1, 0),
-    is_ntlm = CASE(winlog.event_data.AuthenticationPackageName == "NTLM", 1, 0)
+    is_ntlm = CASE(winlog.logon.authentication_package == "NTLM", 1, 0)
 | STATS 
     fail_count = SUM(is_fail), 
     success_count = SUM(is_success),

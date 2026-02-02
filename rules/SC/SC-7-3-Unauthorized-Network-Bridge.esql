@@ -5,8 +5,8 @@
 // MITRE ATT&CK: T1572 - Protocol Tunneling
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*:443 *" 
-  AND NOT (message LIKE "*https*" OR message LIKE "*tls*")
+| WHERE destination.port == 443
+  AND NOT network.protocol IN ("https", "tls", "ssl")
 | STATS 
     traffic_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

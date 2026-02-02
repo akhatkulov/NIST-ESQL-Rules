@@ -5,9 +5,9 @@
 // MITRE ATT&CK: T1571 - Non-Standard Port
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE (message LIKE "*ssh*" AND NOT message LIKE "*:22 *")
-  OR (message LIKE "*http*" AND NOT (message LIKE "*:80 *" OR message LIKE "*:8080 *" OR message LIKE "*:8888 *"))
-  OR (message LIKE "*dns*" AND NOT message LIKE "*:53 *")
+| WHERE (network.protocol == "ssh" AND destination.port != 22)
+  OR (network.protocol == "http" AND NOT destination.port IN (80, 8080, 8888))
+  OR (network.protocol == "dns" AND destination.port != 53)
 | STATS 
     mismatch_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

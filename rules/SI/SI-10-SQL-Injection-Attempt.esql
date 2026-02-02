@@ -5,16 +5,13 @@
 // MITRE ATT&CK: T1190 - Exploit Public-Facing Application
 
 FROM winlogbeat-*, auditbeat-*, filebeat-*, packetbeat-*
-| WHERE message LIKE "*SELECT*" 
-  OR message LIKE "*UNION*" 
-  OR message LIKE "*DROP*"
-  OR message LIKE "*UPDATE*"
-  OR message LIKE "*DELETE*"
-  OR message LIKE "*--*"
-  OR message LIKE "*' OR '1'='1*"
-  OR message LIKE "*information_schema*"
-  OR message LIKE "*pg_sleep*"
-  OR message LIKE "*waitfor delay*"
+| WHERE url.query LIKE "*SELECT*" 
+  OR url.query LIKE "*UNION*" 
+  OR url.query LIKE "*DROP*"
+  OR url.query LIKE "*' OR '1'='1*"
+  OR url.query LIKE "*information_schema*"
+  OR url.query LIKE "*pg_sleep*"
+  OR message LIKE "*SELECT*FROM*"
 | STATS 
     attack_count = COUNT(*) 
   BY host.name, source.ip, @timestamp

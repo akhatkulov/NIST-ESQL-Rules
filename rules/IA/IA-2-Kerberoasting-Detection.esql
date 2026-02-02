@@ -6,8 +6,8 @@
 
 FROM winlogbeat-*
 | WHERE event.code == "4769" // A Kerberos service ticket was requested
-  AND message LIKE "*0x40810000*" // RC4 encryption (weak)
-  AND NOT message LIKE "*$*"
+  AND (winlog.event_data.TicketEncryptionType == "0x17" OR winlog.event_data.TicketOptions LIKE "*0x40810000*") // RC4 encryption or specific options
+  AND NOT user.name LIKE "*$"
 | STATS 
     ticket_count = COUNT(*) 
   BY user.name, source.ip, @timestamp

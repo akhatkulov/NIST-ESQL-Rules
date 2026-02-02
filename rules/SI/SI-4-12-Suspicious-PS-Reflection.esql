@@ -5,11 +5,11 @@
 // MITRE ATT&CK: T1059.001 - Command and Scripting Interpreter: PowerShell
 
 FROM winlogbeat-*
-| WHERE (event.code == "4104" OR message LIKE "*PowerShell*") 
+| WHERE event.code == "4104"
   AND (
-    message LIKE "*System.Reflection.Assembly*"
-    OR message LIKE "*System.Reflection.BindingFlags*"
-    OR message LIKE "*Reflect.Module*"
+    powershell.file.script_block_text LIKE "*System.Reflection.Assembly*"
+    OR powershell.file.script_block_text LIKE "*System.Reflection.BindingFlags*"
+    OR powershell.file.script_block_text LIKE "*Reflect.Module*"
   )
 | STATS 
     event_count = COUNT(*) 
